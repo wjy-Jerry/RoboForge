@@ -1,0 +1,152 @@
+{
+  "schema": "roboforge/episode-v1",
+  "domain": "nominal",
+  "image_stride": 10,
+  "dt_s": 0.024,
+  "episodes": [
+    {
+      "seed": 1800,
+      "split": "train",
+      "file": "episode-001800.npz",
+      "sha256": "7c108d612ef2002075a23f7ef50bed22c53932c295d815395d85fab03b249db4",
+      "success": false,
+      "frames": 102,
+      "failure": "grasp_failed"
+    },
+    {
+      "seed": 1801,
+      "split": "train",
+      "file": "episode-001801.npz",
+      "sha256": "39ad0e94dea86a87ff197b4835fcf14a747cd91af818835e95aaff4e7342c197",
+      "success": true,
+      "frames": 416,
+      "failure": null
+    },
+    {
+      "seed": 1802,
+      "split": "train",
+      "file": "episode-001802.npz",
+      "sha256": "44325881d9247c7ff3c892cab5840e4b39144997b102027849ee4953f1da163f",
+      "success": true,
+      "frames": 416,
+      "failure": null
+    },
+    {
+      "seed": 1803,
+      "split": "train",
+      "file": "episode-001803.npz",
+      "sha256": "98a648074a959b5be4965f78353c8bd734f5bba0bba367f36468151b04efe62a",
+      "success": true,
+      "frames": 416,
+      "failure": null
+    },
+    {
+      "seed": 1804,
+      "split": "train",
+      "file": "episode-001804.npz",
+      "sha256": "4a91c56d33c17dc6a0f97bbde3f5dae4c39a3da0a3453a602f6e3e8e7e799b6d",
+      "success": true,
+      "frames": 416,
+      "failure": null
+    },
+    {
+      "seed": 1805,
+      "split": "train",
+      "file": "episode-001805.npz",
+      "sha256": "8c2c964256a44a283975bc2a662ccf7bfc708eec9825579880977e7c1c0d35d0",
+      "success": true,
+      "frames": 416,
+      "failure": null
+    },
+    {
+      "seed": 1806,
+      "split": "train",
+      "file": "episode-001806.npz",
+      "sha256": "10ebb98970da25bfe642571c36a394cfc52b9fdadf0798fc1157a84ed33d5dc0",
+      "success": true,
+      "frames": 416,
+      "failure": null
+    },
+    {
+      "seed": 1807,
+      "split": "train",
+      "file": "episode-001807.npz",
+      "sha256": "3bcb84eb8146642d52a4a6f0680e7fcdff89ae3662b963778c3d877a99f45e3d",
+      "success": true,
+      "frames": 416,
+      "failure": null
+    },
+    {
+      "seed": 1808,
+      "split": "train",
+      "file": "episode-001808.npz",
+      "sha256": "0b0f8edc0168b414df5459c990ae69b22dd9def1bb9055513ed8445b0037e6ca",
+      "success": false,
+      "frames": 102,
+      "failure": "grasp_failed"
+    },
+    {
+      "seed": 1809,
+      "split": "train",
+      "file": "episode-001809.npz",
+      "sha256": "1828b821cd17f880a423f67dce8fe367313b8aac5e8aeb1137b6ae7113ef5fe2",
+      "success": true,
+      "frames": 416,
+      "failure": null
+    },
+    {
+      "seed": 1810,
+      "split": "train",
+      "file": "episode-001810.npz",
+      "sha256": "058911f069bb97b09bceb652c797523a0c3e2fc1d625dfc983b3d47623b49f06",
+      "success": true,
+      "frames": 416,
+      "failure": null
+    },
+    {
+      "seed": 1811,
+      "split": "validation",
+      "file": "episode-001811.npz",
+      "sha256": "1e6697def2c740634564f6316f6bbd57d0ed727c2bbf5e09c6e038d7083387c7",
+      "success": true,
+      "frames": 416,
+      "failure": null
+    },
+    {
+      "seed": 1812,
+      "split": "validation",
+      "file": "episode-001812.npz",
+      "sha256": "c347ea6377003210c4dcf137238886e9de936f77d84cb8cd6c9009da97c5b0b8",
+      "success": true,
+      "frames": 416,
+      "failure": null
+    },
+    {
+      "seed": 1813,
+      "split": "test",
+      "file": "episode-001813.npz",
+      "sha256": "fcbd65355be4fb5b675d7a74779743715642b00b7d8eed636267737bf52ca138",
+      "success": true,
+      "frames": 416,
+      "failure": null
+    },
+    {
+      "seed": 1814,
+      "split": "test",
+      "file": "episode-001814.npz",
+      "sha256": "788cf6a1a6c85a6c3af1232693992c574122242364bf244669bb2761d59a906c",
+      "success": true,
+      "frames": 416,
+      "failure": null
+    },
+    {
+      "seed": 1815,
+      "split": "test",
+      "file": "episode-001815.npz",
+      "sha256": "d2c607b370b05b9c887d3a56bf4a950dfb9ca49a92d7e3fc7dd38f767d0560a3",
+      "success": true,
+      "frames": 416,
+      "failure": null
+    }
+  ]
+}

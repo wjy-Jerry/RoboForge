@@ -1,0 +1,398 @@
+{
+  "mujoco": "3.3.7",
+  "python": "3.10.17",
+  "system": "Windows-10-10.0.26200-SP0",
+  "machine": "AMD64",
+  "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+  "scenarios": [
+    {
+      "seed": 9100,
+      "domain": "nominal",
+      "perturbation": "none",
+      "instruction": "sort red then blue",
+      "expected": [
+        "red",
+        "blue"
+      ]
+    },
+    {
+      "seed": 9101,
+      "domain": "nominal",
+      "perturbation": "none",
+      "instruction": "sort blue then red",
+      "expected": [
+        "blue",
+        "red"
+      ]
+    },
+    {
+      "seed": 9102,
+      "domain": "nominal",
+      "perturbation": "none",
+      "instruction": "sort red",
+      "expected": [
+        "red"
+      ]
+    },
+    {
+      "seed": 9103,
+      "domain": "nominal",
+      "perturbation": "none",
+      "instruction": "sort blue",
+      "expected": [
+        "blue"
+      ]
+    },
+    {
+      "seed": 9104,
+      "domain": "nominal",
+      "perturbation": "none",
+      "instruction": "sort red then blue",
+      "expected": [
+        "red",
+        "blue"
+      ]
+    },
+    {
+      "seed": 9105,
+      "domain": "nominal",
+      "perturbation": "none",
+      "instruction": "sort blue then red",
+      "expected": [
+        "blue",
+        "red"
+      ]
+    },
+    {
+      "seed": 9106,
+      "domain": "nominal",
+      "perturbation": "none",
+      "instruction": "sort red",
+      "expected": [
+        "red"
+      ]
+    },
+    {
+      "seed": 9107,
+      "domain": "nominal",
+      "perturbation": "none",
+      "instruction": "sort blue",
+      "expected": [
+        "blue"
+      ]
+    },
+    {
+      "seed": 9200,
+      "domain": "wide",
+      "perturbation": "none",
+      "instruction": "sort red then blue",
+      "expected": [
+        "red",
+        "blue"
+      ]
+    },
+    {
+      "seed": 9201,
+      "domain": "wide",
+      "perturbation": "none",
+      "instruction": "sort blue then red",
+      "expected": [
+        "blue",
+        "red"
+      ]
+    },
+    {
+      "seed": 9202,
+      "domain": "wide",
+      "perturbation": "none",
+      "instruction": "sort red",
+      "expected": [
+        "red"
+      ]
+    },
+    {
+      "seed": 9203,
+      "domain": "wide",
+      "perturbation": "none",
+      "instruction": "sort blue",
+      "expected": [
+        "blue"
+      ]
+    },
+    {
+      "seed": 9204,
+      "domain": "wide",
+      "perturbation": "none",
+      "instruction": "sort red then blue",
+      "expected": [
+        "red",
+        "blue"
+      ]
+    },
+    {
+      "seed": 9205,
+      "domain": "wide",
+      "perturbation": "none",
+      "instruction": "sort blue then red",
+      "expected": [
+        "blue",
+        "red"
+      ]
+    },
+    {
+      "seed": 9206,
+      "domain": "wide",
+      "perturbation": "none",
+      "instruction": "sort red",
+      "expected": [
+        "red"
+      ]
+    },
+    {
+      "seed": 9207,
+      "domain": "wide",
+      "perturbation": "none",
+      "instruction": "sort blue",
+      "expected": [
+        "blue"
+      ]
+    },
+    {
+      "seed": 9300,
+      "domain": "wide",
+      "perturbation": "relocate",
+      "instruction": "sort red then blue",
+      "expected": [
+        "red",
+        "blue"
+      ]
+    },
+    {
+      "seed": 9301,
+      "domain": "wide",
+      "perturbation": "relocate",
+      "instruction": "sort blue then red",
+      "expected": [
+        "blue",
+        "red"
+      ]
+    },
+    {
+      "seed": 9302,
+      "domain": "wide",
+      "perturbation": "relocate",
+      "instruction": "sort red",
+      "expected": [
+        "red"
+      ]
+    },
+    {
+      "seed": 9303,
+      "domain": "wide",
+      "perturbation": "relocate",
+      "instruction": "sort blue",
+      "expected": [
+        "blue"
+      ]
+    },
+    {
+      "seed": 9304,
+      "domain": "wide",
+      "perturbation": "relocate",
+      "instruction": "sort red then blue",
+      "expected": [
+        "red",
+        "blue"
+      ]
+    },
+    {
+      "seed": 9305,
+      "domain": "wide",
+      "perturbation": "relocate",
+      "instruction": "sort blue then red",
+      "expected": [
+        "blue",
+        "red"
+      ]
+    },
+    {
+      "seed": 9306,
+      "domain": "wide",
+      "perturbation": "relocate",
+      "instruction": "sort red",
+      "expected": [
+        "red"
+      ]
+    },
+    {
+      "seed": 9307,
+      "domain": "wide",
+      "perturbation": "relocate",
+      "instruction": "sort blue",
+      "expected": [
+        "blue"
+      ]
+    },
+    {
+      "seed": 9400,
+      "domain": "nominal",
+      "perturbation": "grasp-slip",
+      "instruction": "sort red then blue",
+      "expected": [
+        "red",
+        "blue"
+      ]
+    },
+    {
+      "seed": 9401,
+      "domain": "nominal",
+      "perturbation": "grasp-slip",
+      "instruction": "sort blue then red",
+      "expected": [
+        "blue",
+        "red"
+      ]
+    },
+    {
+      "seed": 9402,
+      "domain": "nominal",
+      "perturbation": "grasp-slip",
+      "instruction": "sort red",
+      "expected": [
+        "red"
+      ]
+    },
+    {
+      "seed": 9403,
+      "domain": "nominal",
+      "perturbation": "grasp-slip",
+      "instruction": "sort blue",
+      "expected": [
+        "blue"
+      ]
+    },
+    {
+      "seed": 9404,
+      "domain": "nominal",
+      "perturbation": "grasp-slip",
+      "instruction": "sort red then blue",
+      "expected": [
+        "red",
+        "blue"
+      ]
+    },
+    {
+      "seed": 9405,
+      "domain": "nominal",
+      "perturbation": "grasp-slip",
+      "instruction": "sort blue then red",
+      "expected": [
+        "blue",
+        "red"
+      ]
+    },
+    {
+      "seed": 9406,
+      "domain": "nominal",
+      "perturbation": "grasp-slip",
+      "instruction": "sort red",
+      "expected": [
+        "red"
+      ]
+    },
+    {
+      "seed": 9407,
+      "domain": "nominal",
+      "perturbation": "grasp-slip",
+      "instruction": "sort blue",
+      "expected": [
+        "blue"
+      ]
+    },
+    {
+      "seed": 9500,
+      "domain": "nominal",
+      "perturbation": "occlusion",
+      "instruction": "sort red then blue",
+      "expected": [
+        "red",
+        "blue"
+      ]
+    },
+    {
+      "seed": 9501,
+      "domain": "nominal",
+      "perturbation": "occlusion",
+      "instruction": "sort blue then red",
+      "expected": [
+        "blue",
+        "red"
+      ]
+    },
+    {
+      "seed": 9502,
+      "domain": "nominal",
+      "perturbation": "occlusion",
+      "instruction": "sort red",
+      "expected": [
+        "red"
+      ]
+    },
+    {
+      "seed": 9503,
+      "domain": "nominal",
+      "perturbation": "occlusion",
+      "instruction": "sort blue",
+      "expected": [
+        "blue"
+      ]
+    },
+    {
+      "seed": 9504,
+      "domain": "nominal",
+      "perturbation": "occlusion",
+      "instruction": "sort red then blue",
+      "expected": [
+        "red",
+        "blue"
+      ]
+    },
+    {
+      "seed": 9505,
+      "domain": "nominal",
+      "perturbation": "occlusion",
+      "instruction": "sort blue then red",
+      "expected": [
+        "blue",
+        "red"
+      ]
+    },
+    {
+      "seed": 9506,
+      "domain": "nominal",
+      "perturbation": "occlusion",
+      "instruction": "sort red",
+      "expected": [
+        "red"
+      ]
+    },
+    {
+      "seed": 9507,
+      "domain": "nominal",
+      "perturbation": "occlusion",
+      "instruction": "sort blue",
+      "expected": [
+        "blue"
+      ]
+    }
+  ],
+  "variants": [
+    "rule-state-open",
+    "rule-state-recovery",
+    "rule-rgbd-recovery",
+    "llm-state-open",
+    "llm-state-recovery",
+    "bc-bc50",
+    "bc-bc10"
+  ]
+}

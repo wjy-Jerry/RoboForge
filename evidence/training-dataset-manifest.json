@@ -1,0 +1,656 @@
+{
+  "schema": "roboforge/episode-v1",
+  "domain": "nominal",
+  "image_stride": 0,
+  "dt_s": 0.024,
+  "episodes": [
+    {
+      "seed": 0,
+      "split": "train",
+      "file": "episode-000000.npz",
+      "sha256": "6922d0a5ab40c931ed67b548d9827fc2447204bcf48b120b365c7a1901cbd799",
+      "success": true,
+      "frames": 416,
+      "failure": null
+    },
+    {
+      "seed": 1,
+      "split": "train",
+      "file": "episode-000001.npz",
+      "sha256": "76512c01bd64dc2e2b2edfea3776b08e591bb920b6a5e33bec3a118322cb777d",
+      "success": true,
+      "frames": 416,
+      "failure": null
+    },
+    {
+      "seed": 2,
+      "split": "train",
+      "file": "episode-000002.npz",
+      "sha256": "bf483d0e524fab54b9e1178bfbc32c3baf5c100556a2a2b5d8d5923b565a474f",
+      "success": true,
+      "frames": 416,
+      "failure": null
+    },
+    {
+      "seed": 3,
+      "split": "train",
+      "file": "episode-000003.npz",
+      "sha256": "aec9f6a8b7962a1574fd1369100a83db3cacf401d9fac0e20e8a8af34d5a37cf",
+      "success": true,
+      "frames": 416,
+      "failure": null
+    },
+    {
+      "seed": 4,
+      "split": "train",
+      "file": "episode-000004.npz",
+      "sha256": "e8c91f078ae76d40db2ad21e36e28c3bdad2ed76dfd0867c2c39b5208b8aa843",
+      "success": true,
+      "frames": 416,
+      "failure": null
+    },
+    {
+      "seed": 5,
+      "split": "train",
+      "file": "episode-000005.npz",
+      "sha256": "97f236a6eeae6c773278e9002874e9b6c578c31536e1c7e58f01b7df28a43a18",
+      "success": true,
+      "frames": 416,
+      "failure": null
+    },
+    {
+      "seed": 6,
+      "split": "train",
+      "file": "episode-000006.npz",
+      "sha256": "47e07ec1c85b68690615e37cbda7dbd340b6bbda8b6180a48ce43814e8244f03",
+      "success": true,
+      "frames": 416,
+      "failure": null
+    },
+    {
+      "seed": 7,
+      "split": "train",
+      "file": "episode-000007.npz",
+      "sha256": "428a44ead0b27d60db134228590577f9325a7001ff1de4fbcf24526b92b2f4bd",
+      "success": true,
+      "frames": 416,
+      "failure": null
+    },
+    {
+      "seed": 8,
+      "split": "train",
+      "file": "episode-000008.npz",
+      "sha256": "499024eb72386c98b5112f91d762794cc80d68badcfc3f3c5a583127179d0021",
+      "success": true,
+      "frames": 416,
+      "failure": null
+    },
+    {
+      "seed": 9,
+      "split": "train",
+      "file": "episode-000009.npz",
+      "sha256": "c081d830f2685f548fedc1c106055e8bd60a7cd0c28174a8ea6bf00b289dea08",
+      "success": true,
+      "frames": 416,
+      "failure": null
+    },
+    {
+      "seed": 10,
+      "split": "train",
+      "file": "episode-000010.npz",
+      "sha256": "f71c394e776a1c9e6eb2322425684b9c052af9065232aa0acfa58ea21bbda1e1",
+      "success": true,
+      "frames": 416,
+      "failure": null
+    },
+    {
+      "seed": 11,
+      "split": "train",
+      "file": "episode-000011.npz",
+      "sha256": "46b9977dae7862e194ccd162799936bad009b041002b9f90c1e6c33dd42bd5d9",
+      "success": true,
+      "frames": 416,
+      "failure": null
+    },
+    {
+      "seed": 12,
+      "split": "train",
+      "file": "episode-000012.npz",
+      "sha256": "f2a24da08ee9375079cd33541b3324059f32cba0c458be16fa75f2e7881401be",
+      "success": true,
+      "frames": 416,
+      "failure": null
+    },
+    {
+      "seed": 13,
+      "split": "train",
+      "file": "episode-000013.npz",
+      "sha256": "21439c6d1513d8e6a2e42e926117960a37a485acd1aab0d766c79f18e3ad8586",
+      "success": true,
+      "frames": 416,
+      "failure": null
+    },
+    {
+      "seed": 14,
+      "split": "train",
+      "file": "episode-000014.npz",
+      "sha256": "3ff01366548291fac11f8230f6bbb0e056a8db2a9c958347b33cd529d2dec47a",
+      "success": true,
+      "frames": 416,
+      "failure": null
+    },
+    {
+      "seed": 15,
+      "split": "train",
+      "file": "episode-000015.npz",
+      "sha256": "8689872775872d9c50ad725b159abb2f5754238bf9a9488582e88462a68d2886",
+      "success": true,
+      "frames": 416,
+      "failure": null
+    },
+    {
+      "seed": 16,
+      "split": "train",
+      "file": "episode-000016.npz",
+      "sha256": "2500b3e24e3c12b0fee331ec89bedba344b57991634c643bbe5efa5293ff4558",
+      "success": true,
+      "frames": 416,
+      "failure": null
+    },
+    {
+      "seed": 17,
+      "split": "train",
+      "file": "episode-000017.npz",
+      "sha256": "83d97702da728d86db221716ff94a9677a30362f663360715852a2e9bc2377d6",
+      "success": true,
+      "frames": 416,
+      "failure": null
+    },
+    {
+      "seed": 18,
+      "split": "train",
+      "file": "episode-000018.npz",
+      "sha256": "84103ee64deecf412d9b827cf5fb1058b03a18e7bdc3bde80b20b08b5f8780a6",
+      "success": true,
+      "frames": 416,
+      "failure": null
+    },
+    {
+      "seed": 19,
+      "split": "train",
+      "file": "episode-000019.npz",
+      "sha256": "d512446a26c69c4b0369cb8c683954a9869e271bfd98e36e35f6713433aaec77",
+      "success": true,
+      "frames": 416,
+      "failure": null
+    },
+    {
+      "seed": 20,
+      "split": "train",
+      "file": "episode-000020.npz",
+      "sha256": "f2e8190780c3af104e20f2b45a7bea2e313fcb8483d04751d69cfe16bcc38551",
+      "success": true,
+      "frames": 416,
+      "failure": null
+    },
+    {
+      "seed": 21,
+      "split": "train",
+      "file": "episode-000021.npz",
+      "sha256": "593b7c7d4f341ad31817ad6edd800991fbd690acda56f0a51287ada21d0c4150",
+      "success": true,
+      "frames": 416,
+      "failure": null
+    },
+    {
+      "seed": 22,
+      "split": "train",
+      "file": "episode-000022.npz",
+      "sha256": "b3806096493a7b2c4f4b2f85261e13b5bc82a1db46b8b47f0b3224883c0d12db",
+      "success": true,
+      "frames": 416,
+      "failure": null
+    },
+    {
+      "seed": 23,
+      "split": "train",
+      "file": "episode-000023.npz",
+      "sha256": "89f86a31b12e7d85921f67ebb71955c4d3d0e175ebdeabe5ba463b4000a0a18f",
+      "success": true,
+      "frames": 416,
+      "failure": null
+    },
+    {
+      "seed": 24,
+      "split": "train",
+      "file": "episode-000024.npz",
+      "sha256": "59c9c94a943e34b8d2c4765b3ccde4d7f13f3ec57092587af0124e5d1d9152ef",
+      "success": true,
+      "frames": 416,
+      "failure": null
+    },
+    {
+      "seed": 25,
+      "split": "train",
+      "file": "episode-000025.npz",
+      "sha256": "321d72979e6985314ed122ec208f05e6a6d95021be0695d41d79c2ba8a168139",
+      "success": true,
+      "frames": 416,
+      "failure": null
+    },
+    {
+      "seed": 26,
+      "split": "train",
+      "file": "episode-000026.npz",
+      "sha256": "67cb73eb6e88c45c8982c1766e69396ea93946ae34312955a61d084f41d4fa0c",
+      "success": true,
+      "frames": 416,
+      "failure": null
+    },
+    {
+      "seed": 27,
+      "split": "train",
+      "file": "episode-000027.npz",
+      "sha256": "42b5e2b0cf47e6d6fa27ebfacd63376ae8c5d41fe97d0df67dda933e4fa708b2",
+      "success": true,
+      "frames": 416,
+      "failure": null
+    },
+    {
+      "seed": 28,
+      "split": "train",
+      "file": "episode-000028.npz",
+      "sha256": "de521e73a00c543402cb003aedd99de3f72298cba43fdff242e195ddb9551b7b",
+      "success": true,
+      "frames": 416,
+      "failure": null
+    },
+    {
+      "seed": 29,
+      "split": "train",
+      "file": "episode-000029.npz",
+      "sha256": "fe93652a183b74a4401c0185541c8c4e4d55a6d3e2ca14b6a985d1b337f36948",
+      "success": true,
+      "frames": 416,
+      "failure": null
+    },
+    {
+      "seed": 30,
+      "split": "train",
+      "file": "episode-000030.npz",
+      "sha256": "b354bd60b11ffe821e8660fded7cb1e9e1027d1122f1f3aad3fbc5ff49760758",
+      "success": true,
+      "frames": 416,
+      "failure": null
+    },
+    {
+      "seed": 31,
+      "split": "train",
+      "file": "episode-000031.npz",
+      "sha256": "5892a1b0322abbab34b04a8904b84ae2abd38ff88adbb3264792c15175181d3b",
+      "success": true,
+      "frames": 416,
+      "failure": null
+    },
+    {
+      "seed": 32,
+      "split": "train",
+      "file": "episode-000032.npz",
+      "sha256": "842d97289082b6128537ac7ceb63c7c27401e8143ab1b6f4d0890a4dac93d4e3",
+      "success": true,
+      "frames": 416,
+      "failure": null
+    },
+    {
+      "seed": 33,
+      "split": "train",
+      "file": "episode-000033.npz",
+      "sha256": "2f935a2a0dc629939d622527663e538e7e9bd6e02fffb0ceafba259b6053a6ab",
+      "success": true,
+      "frames": 416,
+      "failure": null
+    },
+    {
+      "seed": 34,
+      "split": "train",
+      "file": "episode-000034.npz",
+      "sha256": "56daa73c9b87ed1038041d3f205acc1f30959b6bce9a87b9389c1913632a2342",
+      "success": true,
+      "frames": 416,
+      "failure": null
+    },
+    {
+      "seed": 35,
+      "split": "train",
+      "file": "episode-000035.npz",
+      "sha256": "f91d5eb829a972f4bf132644dc85d2fc83118f9c2fc7055c1db0d4d733481b10",
+      "success": true,
+      "frames": 416,
+      "failure": null
+    },
+    {
+      "seed": 36,
+      "split": "train",
+      "file": "episode-000036.npz",
+      "sha256": "c602a6a444d85c5a3375cf583b548b78958274d52f8c600327787744703297d7",
+      "success": true,
+      "frames": 416,
+      "failure": null
+    },
+    {
+      "seed": 37,
+      "split": "train",
+      "file": "episode-000037.npz",
+      "sha256": "0d82ed74b5a32097e97c58d0163d7cfbe1c7966e55fd54a22276d0efa07370e6",
+      "success": true,
+      "frames": 416,
+      "failure": null
+    },
+    {
+      "seed": 38,
+      "split": "train",
+      "file": "episode-000038.npz",
+      "sha256": "4a799dde899ca396b313669c461d302ff91343a96a169f40846a72ba6b6eacaf",
+      "success": true,
+      "frames": 416,
+      "failure": null
+    },
+    {
+      "seed": 39,
+      "split": "train",
+      "file": "episode-000039.npz",
+      "sha256": "d211069bfdb661f1920a2d0ebad8053cc860e34d8358dafac5924e859d13a38b",
+      "success": true,
+      "frames": 416,
+      "failure": null
+    },
+    {
+      "seed": 40,
+      "split": "train",
+      "file": "episode-000040.npz",
+      "sha256": "1d21f903682e822e9e8abad7fe13128f8b20a1095e225ebc74b17e79b2bf75ba",
+      "success": true,
+      "frames": 416,
+      "failure": null
+    },
+    {
+      "seed": 41,
+      "split": "train",
+      "file": "episode-000041.npz",
+      "sha256": "9154845308d8b2bbcd49434b6af6ea650e3fa7c6b9475044136b975054de1007",
+      "success": true,
+      "frames": 416,
+      "failure": null
+    },
+    {
+      "seed": 42,
+      "split": "train",
+      "file": "episode-000042.npz",
+      "sha256": "bdb723590739fcdf50f54dcbd923a7bf80f745e9a3d21ed8cd306609555900aa",
+      "success": true,
+      "frames": 416,
+      "failure": null
+    },
+    {
+      "seed": 43,
+      "split": "train",
+      "file": "episode-000043.npz",
+      "sha256": "2b57acccd0520393aaf6df57325e8a608047128650128ca9524a447f52aef8b3",
+      "success": true,
+      "frames": 416,
+      "failure": null
+    },
+    {
+      "seed": 44,
+      "split": "train",
+      "file": "episode-000044.npz",
+      "sha256": "e54fc1476d2e9892974eec97d192b8b64e907f4ab311647acbf29a898832084b",
+      "success": true,
+      "frames": 416,
+      "failure": null
+    },
+    {
+      "seed": 45,
+      "split": "train",
+      "file": "episode-000045.npz",
+      "sha256": "38470f5402c39e3a4737db95a16f739235db3c3b31ea2d6f769463e82829aa3d",
+      "success": true,
+      "frames": 416,
+      "failure": null
+    },
+    {
+      "seed": 46,
+      "split": "train",
+      "file": "episode-000046.npz",
+      "sha256": "700f9c862d6244ef21e8b7d27439a07d5b4a9260dcada8112bb4e87586a0f97f",
+      "success": true,
+      "frames": 416,
+      "failure": null
+    },
+    {
+      "seed": 47,
+      "split": "train",
+      "file": "episode-000047.npz",
+      "sha256": "2ac646107dbc7981f3738182bb38d1744340dccaa2887779e8349a7c0fa5ec40",
+      "success": true,
+      "frames": 416,
+      "failure": null
+    },
+    {
+      "seed": 48,
+      "split": "train",
+      "file": "episode-000048.npz",
+      "sha256": "b19ce43d65ac46ab9659345f2e50ea7c7147480c02905f92ce6751d1430fe96b",
+      "success": true,
+      "frames": 416,
+      "failure": null
+    },
+    {
+      "seed": 49,
+      "split": "train",
+      "file": "episode-000049.npz",
+      "sha256": "c9d16f625b100a6682ed2c43ff114093909418aa3be3966d6679a0149a185647",
+      "success": true,
+      "frames": 416,
+      "failure": null
+    },
+    {
+      "seed": 50,
+      "split": "validation",
+      "file": "episode-000050.npz",
+      "sha256": "ca66343023489fb2eb08bf4929bb9dde276cd129b7a35288435a37e6bb42ddcc",
+      "success": true,
+      "frames": 416,
+      "failure": null
+    },
+    {
+      "seed": 51,
+      "split": "validation",
+      "file": "episode-000051.npz",
+      "sha256": "fe739c0a979254ddc9e6410b43ca82d83f36d010e8857c81b0a85dd5fe735817",
+      "success": true,
+      "frames": 416,
+      "failure": null
+    },
+    {
+      "seed": 52,
+      "split": "validation",
+      "file": "episode-000052.npz",
+      "sha256": "9d95e5d0baa81dacc92b2a99319f1b8394dd696c2ba9040bc3cb40b86d989dea",
+      "success": true,
+      "frames": 416,
+      "failure": null
+    },
+    {
+      "seed": 53,
+      "split": "validation",
+      "file": "episode-000053.npz",
+      "sha256": "14a08b195800c939475f56795e6ec335aad8936c04dc2f44c852434b048b3853",
+      "success": true,
+      "frames": 416,
+      "failure": null
+    },
+    {
+      "seed": 54,
+      "split": "validation",
+      "file": "episode-000054.npz",
+      "sha256": "9cdfe1b6092e1e283fb7204687b47624872d29db82dfa70d7f133af3ba276a14",
+      "success": true,
+      "frames": 416,
+      "failure": null
+    },
+    {
+      "seed": 55,
+      "split": "validation",
+      "file": "episode-000055.npz",
+      "sha256": "c936535aac1ced8f7ed0deb22544929e964f5d12df3f5d5a4909df27cdad1ee7",
+      "success": true,
+      "frames": 416,
+      "failure": null
+    },
+    {
+      "seed": 56,
+      "split": "validation",
+      "file": "episode-000056.npz",
+      "sha256": "03ed9104e524880b21d44a84fe789c4744310c61697efe4b6b8f601fefa295d7",
+      "success": true,
+      "frames": 416,
+      "failure": null
+    },
+    {
+      "seed": 57,
+      "split": "validation",
+      "file": "episode-000057.npz",
+      "sha256": "cf0899e85d3a2de6c5b187ac09c54b89e077877a60d5c877ff64d1cf92161efe",
+      "success": true,
+      "frames": 416,
+      "failure": null
+    },
+    {
+      "seed": 58,
+      "split": "validation",
+      "file": "episode-000058.npz",
+      "sha256": "d2103915851d44fd224d8a1fb8b1cf8366df61168454b5f9999e77fb8c371977",
+      "success": true,
+      "frames": 416,
+      "failure": null
+    },
+    {
+      "seed": 59,
+      "split": "validation",
+      "file": "episode-000059.npz",
+      "sha256": "bf6a373df3b09ecf9363c3a20f3a3f476d2edcaf016cfd2527a400969dae08b8",
+      "success": true,
+      "frames": 416,
+      "failure": null
+    },
+    {
+      "seed": 60,
+      "split": "validation",
+      "file": "episode-000060.npz",
+      "sha256": "17cbc29d8b37c5a9d1a92968f021bd25c2d0421e7be0abb4e1f3703c28738739",
+      "success": true,
+      "frames": 416,
+      "failure": null
+    },
+    {
+      "seed": 61,
+      "split": "test",
+      "file": "episode-000061.npz",
+      "sha256": "419ec138ca06414e9c1a2158e274ee4dd1094106cc98a88568c3271c5cc82e9f",
+      "success": true,
+      "frames": 416,
+      "failure": null
+    },
+    {
+      "seed": 62,
+      "split": "test",
+      "file": "episode-000062.npz",
+      "sha256": "d88257e31352802ce4d395b8cd3bb6c667b849bedc7fe20f94a1be498632becd",
+      "success": true,
+      "frames": 416,
+      "failure": null
+    },
+    {
+      "seed": 63,
+      "split": "test",
+      "file": "episode-000063.npz",
+      "sha256": "71e481c7a8be4da27e075b17351406afdbfbecba57cb5c88ba08e9d7625753e2",
+      "success": true,
+      "frames": 416,
+      "failure": null
+    },
+    {
+      "seed": 64,
+      "split": "test",
+      "file": "episode-000064.npz",
+      "sha256": "a6bd59bc4e005e1a9f0373595e225a9506b4c865c22acddaf1c5f6d75b5f0603",
+      "success": true,
+      "frames": 416,
+      "failure": null
+    },
+    {
+      "seed": 65,
+      "split": "test",
+      "file": "episode-000065.npz",
+      "sha256": "bcd9caca4b8135b15f65e03d435cbb388b9acb844553127971ad6326299d6aa4",
+      "success": true,
+      "frames": 416,
+      "failure": null
+    },
+    {
+      "seed": 66,
+      "split": "test",
+      "file": "episode-000066.npz",
+      "sha256": "52e578ba9facbaa334b2df37073c821fd582c122fd1f2d7bdfed9f6081650d29",
+      "success": true,
+      "frames": 416,
+      "failure": null
+    },
+    {
+      "seed": 67,
+      "split": "test",
+      "file": "episode-000067.npz",
+      "sha256": "b72e18fc15c4ffca78e4ca065ffdbc99f9171516ba8017e504690cecce5838e7",
+      "success": true,
+      "frames": 416,
+      "failure": null
+    },
+    {
+      "seed": 68,
+      "split": "test",
+      "file": "episode-000068.npz",
+      "sha256": "f272b61e83b7ac5e7ec3dcf28d0c97c0659fc54fc130a86fb460b9887945a4d8",
+      "success": true,
+      "frames": 416,
+      "failure": null
+    },
+    {
+      "seed": 69,
+      "split": "test",
+      "file": "episode-000069.npz",
+      "sha256": "7132051132083db4fd21f51cf0cf596d5a1ef3e437a28d0fef525e54bf831a0b",
+      "success": true,
+      "frames": 416,
+      "failure": null
+    },
+    {
+      "seed": 70,
+      "split": "test",
+      "file": "episode-000070.npz",
+      "sha256": "6ba8ac871eb2953fda38603721c0e92a2bfb510934ec8037a0e54e266924c20b",
+      "success": true,
+      "frames": 416,
+      "failure": null
+    },
+    {
+      "seed": 71,
+      "split": "test",
+      "file": "episode-000071.npz",
+      "sha256": "595cd505c0948c1b8187e7b193958244d6f3d89e59297416a534a3a5afb9695d",
+      "success": true,
+      "frames": 416,
+      "failure": null
+    }
+  ]
+}

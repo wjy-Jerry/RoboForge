@@ -1,0 +1,224 @@
+{
+  "seed": 9240,
+  "domain": "nominal",
+  "perturbation": "relocate",
+  "recovery": true,
+  "perception": "rgbd",
+  "privileged_state": false,
+  "planner": "rule",
+  "policy": "expert",
+  "plan": [
+    {
+      "color": "red"
+    },
+    {
+      "color": "blue"
+    }
+  ],
+  "planning_success": true,
+  "initial": {
+    "red": {
+      "xyz": [
+        0.43042360295816456,
+        0.17029479483745022,
+        0.02
+      ],
+      "friction": 1.3
+    },
+    "blue": {
+      "xyz": [
+        0.41764751216309326,
+        -0.16511515724303863,
+        0.02
+      ],
+      "friction": 1.3
+    }
+  },
+  "final": {
+    "red": [
+      0.6117070913348815,
+      0.1435317025874993,
+      0.018767743934366993
+    ],
+    "blue": [
+      0.6107151420785794,
+      -0.14375219817771462,
+      0.01876774393436695
+    ]
+  },
+  "success": true,
+  "ticks": 574,
+  "collision_ticks": 0,
+  "wall_s": 1.5763230999582447,
+  "physics_steps_per_s": 4369.662539477126,
+  "inference_ns": [],
+  "attempts": [
+    {
+      "color": "red",
+      "success": false,
+      "reason": "grasp_failed",
+      "ticks": 102,
+      "attempt": 1
+    },
+    {
+      "color": "red",
+      "success": true,
+      "reason": "placed",
+      "ticks": 208,
+      "attempt": 2
+    },
+    {
+      "color": "blue",
+      "success": true,
+      "reason": "placed",
+      "ticks": 208,
+      "attempt": 1
+    }
+  ],
+  "events": [
+    {
+      "kind": "intervention",
+      "name": "relocate",
+      "color": "red",
+      "tick": 0
+    },
+    {
+      "kind": "phase",
+      "color": "red",
+      "phase": "approach",
+      "tick": 0
+    },
+    {
+      "kind": "phase",
+      "color": "red",
+      "phase": "descend",
+      "tick": 32
+    },
+    {
+      "kind": "phase",
+      "color": "red",
+      "phase": "close",
+      "tick": 58
+    },
+    {
+      "kind": "phase",
+      "color": "red",
+      "phase": "lift",
+      "tick": 77
+    },
+    {
+      "kind": "phase",
+      "color": "red",
+      "phase": "recovery_release",
+      "tick": 102
+    },
+    {
+      "kind": "phase",
+      "color": "red",
+      "phase": "recovery_park",
+      "tick": 120
+    },
+    {
+      "kind": "replan",
+      "color": "red",
+      "reason": "grasp_failed",
+      "tick": 158
+    },
+    {
+      "kind": "phase",
+      "color": "red",
+      "phase": "approach",
+      "tick": 158
+    },
+    {
+      "kind": "phase",
+      "color": "red",
+      "phase": "descend",
+      "tick": 190
+    },
+    {
+      "kind": "phase",
+      "color": "red",
+      "phase": "close",
+      "tick": 216
+    },
+    {
+      "kind": "phase",
+      "color": "red",
+      "phase": "lift",
+      "tick": 235
+    },
+    {
+      "kind": "phase",
+      "color": "red",
+      "phase": "carry",
+      "tick": 260
+    },
+    {
+      "kind": "phase",
+      "color": "red",
+      "phase": "lower",
+      "tick": 292
+    },
+    {
+      "kind": "phase",
+      "color": "red",
+      "phase": "release",
+      "tick": 319
+    },
+    {
+      "kind": "phase",
+      "color": "red",
+      "phase": "retreat",
+      "tick": 341
+    },
+    {
+      "kind": "phase",
+      "color": "blue",
+      "phase": "approach",
+      "tick": 366
+    },
+    {
+      "kind": "phase",
+      "color": "blue",
+      "phase": "descend",
+      "tick": 398
+    },
+    {
+      "kind": "phase",
+      "color": "blue",
+      "phase": "close",
+      "tick": 424
+    },
+    {
+      "kind": "phase",
+      "color": "blue",
+      "phase": "lift",
+      "tick": 443
+    },
+    {
+      "kind": "phase",
+      "color": "blue",
+      "phase": "carry",
+      "tick": 468
+    },
+    {
+      "kind": "phase",
+      "color": "blue",
+      "phase": "lower",
+      "tick": 500
+    },
+    {
+      "kind": "phase",
+      "color": "blue",
+      "phase": "release",
+      "tick": 527
+    },
+    {
+      "kind": "phase",
+      "color": "blue",
+      "phase": "retreat",
+      "tick": 549
+    }
+  ]
+}
