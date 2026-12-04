@@ -1,0 +1,135 @@
+{
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "device": "cuda",
+  "correct": 4,
+  "rows": [
+    {
+      "command": "Please put away both cubes, red first.",
+      "expected": [
+        "red",
+        "blue"
+      ],
+      "predicted": [
+        "blue",
+        "red"
+      ],
+      "correct": false,
+      "probabilities": [
+        0.27195310592651367,
+        0.005385739728808403,
+        0.05190315842628479,
+        0.05790216103196144,
+        0.6128557920455933
+      ],
+      "error": null,
+      "wall_s": 0.3277210000087507
+    },
+    {
+      "command": "Put the blue cube away before the red one.",
+      "expected": [
+        "blue",
+        "red"
+      ],
+      "predicted": [
+        "blue"
+      ],
+      "correct": false,
+      "probabilities": [
+        0.04745758697390556,
+        0.019174598157405853,
+        0.8815761804580688,
+        0.03261709213256836,
+        0.019174598157405853
+      ],
+      "error": null,
+      "wall_s": 0.0333597999997437
+    },
+    {
+      "command": "Please move only the red cube.",
+      "expected": [
+        "red"
+      ],
+      "predicted": [],
+      "correct": false,
+      "probabilities": null,
+      "error": "The local model classified the instruction as unsupported",
+      "wall_s": 0.030861200008075684
+    },
+    {
+      "command": "Do not touch the red cube. Put the blue block away.",
+      "expected": [
+        "blue"
+      ],
+      "predicted": [
+        "blue"
+      ],
+      "correct": true,
+      "probabilities": [
+        0.2515638768672943,
+        0.008213850669562817,
+        0.694590151309967,
+        0.015587151981890202,
+        0.030045021325349808
+      ],
+      "error": null,
+      "wall_s": 0.030165200005285442
+    },
+    {
+      "command": "Move the green cube.",
+      "expected": [],
+      "predicted": [],
+      "correct": true,
+      "probabilities": null,
+      "error": "The local model classified the instruction as unsupported",
+      "wall_s": 0.03185579995624721
+    },
+    {
+      "command": "Leave both cubes where they are.",
+      "expected": [],
+      "predicted": [],
+      "correct": true,
+      "probabilities": null,
+      "error": "The local model classified the instruction as unsupported",
+      "wall_s": 0.03031060000648722
+    },
+    {
+      "command": "请先分拣蓝色，然后分拣红色。",
+      "expected": [
+        "blue",
+        "red"
+      ],
+      "predicted": [
+        "blue"
+      ],
+      "correct": false,
+      "probabilities": [
+        0.018642477691173553,
+        0.014518776908516884,
+        0.4177226722240448,
+        0.3803408145904541,
+        0.16877521574497223
+      ],
+      "error": null,
+      "wall_s": 0.047329100023489445
+    },
+    {
+      "command": "请只分拣蓝色方块。",
+      "expected": [
+        "blue"
+      ],
+      "predicted": [
+        "blue"
+      ],
+      "correct": true,
+      "probabilities": [
+        0.005612622946500778,
+        0.0010221345582976937,
+        0.9891966581344604,
+        0.0026101120747625828,
+        0.0015585690271109343
+      ],
+      "error": null,
+      "wall_s": 0.03270889999112114
+    }
+  ]
+}

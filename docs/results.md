@@ -88,6 +88,14 @@ collision episodes. Intentional finger–target contacts are excluded.
   pose after the source is observed and grasp slip moves the cube after closure.
   Occlusion places a visual screen in the overhead camera ray.
 
+The separate language-only probe used eight English and Chinese commands. The
+0.5B model scored 4/8 and the 1.5B model 5/8. This small exploratory sample
+exposes unsupported actions, negation and ordering failures. It does not enter
+the 280-run physics benchmark. Use `python -m roboforge.language_probe --help`
+to run the probe on either local model.
+[0.5B raw responses](../evidence/language-05b.json),
+[1.5B raw responses](../evidence/language-15b.json)
+
 ## Failures and limitations
 
 - The RGB-D runtime failed all eight fully occluded scenes and four additional

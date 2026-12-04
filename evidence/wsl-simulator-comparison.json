@@ -1,0 +1,37 @@
+{
+  "platform": "Linux-5.15.167.4-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "python": "3.11.13",
+  "steps": 3000,
+  "mujoco": {
+    "version": "3.3.7",
+    "physics_steps_s": 74020.56542976735,
+    "joints": 7,
+    "cube_final_height_m": 0.018767743934366962,
+    "rgb_shape": [
+      288,
+      384,
+      3
+    ],
+    "depth_shape": [
+      288,
+      384
+    ],
+    "depth_finite": true
+  },
+  "pybullet": {
+    "version": "3.2.7",
+    "physics_steps_s": 31992.57294552045,
+    "joints": 7,
+    "cube_final_height_m": 0.02498955813074461,
+    "rgb_shape": [
+      288,
+      384,
+      4
+    ],
+    "depth_shape": [
+      288,
+      384
+    ],
+    "depth_finite": true
+  }
+}
