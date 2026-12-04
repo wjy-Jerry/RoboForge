@@ -7,5 +7,6 @@ dist/
 runs/
 *.pt
 *.npz
+!evidence/demo/trajectory.npz
 .env
 .env.*
