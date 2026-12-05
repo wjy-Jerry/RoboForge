@@ -57,12 +57,14 @@ def scene_xml() -> tuple[str, dict[str, bytes]]:
 class PandaSim:
     """One physics instance. Pose access exposes simulator privileged state."""
 
-    def __init__(self):
-        xml, assets = scene_xml()
+    def __init__(self, scene: tuple[str, dict[str, bytes]] | None = None,
+                 render_size: tuple[int, int] = (HEIGHT, WIDTH)):
+        xml, assets = scene_xml() if scene is None else scene
         self.model = mj.MjModel.from_xml_string(xml, assets)
         self.data = mj.MjData(self.model)
         self._ik = mj.MjData(self.model)
         self._renderer = None
+        self._render_size = render_size
         self.tcp = self.model.site("tcp").id
         self.floor = self.model.geom("floor").id
         self.fingers = {self.model.body(label).id for label in ("left_finger", "right_finger")}
@@ -186,7 +188,8 @@ class PandaSim:
 
     def render(self, camera: str = "overhead", depth: bool = False) -> np.ndarray:
         if self._renderer is None:
-            self._renderer = mj.Renderer(self.model, height=HEIGHT, width=WIDTH)
+            height, width = self._render_size
+            self._renderer = mj.Renderer(self.model, height=height, width=width)
         if depth:
             self._renderer.enable_depth_rendering()
         else:
