@@ -118,35 +118,21 @@ videos use a separate validation seed and do not alter published success counts.
 [Per-variant and per-scenario metrics](../evidence/vision/benchmark/summary.json) ·
 [All rollouts and commands](../evidence/vision/benchmark/rollouts.jsonl.gz)
 
-## Quick Start and experiment reproduction
+## Experiment reproduction
 
-Use Python 3.10. The existing `roboforge demo` command still works.
-For CUDA training install the matching PyTorch wheel from the official CUDA
-index first. On Linux without a display, use `xvfb-run -a` for commands that
-render, or EGL where supported. Windows hosted CI runs the non-rendering suite.
-The full native Windows rendering suite and the Linux Xvfb CI suite cover
-the RGB-D path.
+The [Quick Start](../README.md#quick-start) runs the published waypoint
+checkpoint from the frozen candidate. The archives contain synthetic
+trajectories and locally trained policy weights. Verify the
+[SHA-256 values](../evidence/vision/assets-sha256.txt) before extracting them.
+
+For training, use a separate Python 3.10 environment with the matching CUDA
+PyTorch wheel installed from the [official index](https://download.pytorch.org/whl/cu128).
+The commands below regenerate the data and the 684-rollout evaluation. Use an
+unused destination for each stage. For rendering on a headless Linux host,
+use Xvfb or EGL where supported.
 
 ```sh
 python -m pip install -e ".[learning,test]"
-roboforge demo --instruction "sort red then blue" --seed 4
-python -m pytest -ra
-```
-
-Download the dataset and checkpoint archives from the [prerelease](https://github.com/wjy-Jerry/RoboForge/releases/tag/v0.2.0-rc1).
-They contain only synthetic trajectories and locally trained policy weights.
-Check the [SHA-256 values](../evidence/vision/assets-sha256.txt). For a checkpoint
-smoke test, extract the archive with Python and run the exact validation recording.
-
-```sh
-python -m zipfile -e vision-checkpoints-rc1.zip runs
-python -m roboforge.vision_demo runs/checkpoints/waypoint-7/best.pt runs/vision-demo --waypoint
-```
-
-From source, the commands below reproduce data collection, training and held-out
-evaluation. Use an unused destination for each stage.
-
-```sh
 python -m roboforge.vision_data runs/dataset
 python -m roboforge.vision_train runs/dataset runs/checkpoints --device cuda
 python -m roboforge.vision_waypoint runs/dataset runs/checkpoints/waypoint-7 --device cuda

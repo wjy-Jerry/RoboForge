@@ -4,10 +4,12 @@
 
 | 方向 | 中文 | English |
 |---|---|---|
-| Robot Learning | 采集 192 条 MuJoCo Panda RGB-D 示范，以完整轨迹与场景切分；在 RTX 4060 上训练三随机种子的状态、视觉和动作分块 BC。 | Built an episode- and scene-split dataset of 192 MuJoCo Panda RGB-D demonstrations and trained state, vision and action-chunked behavior cloning across three RTX 4060 training seeds. |
-| 具身智能 / 机器人软件 | 实现基于相机标定与监督学习的 RGB-D 航点控制，在留出场景完成 16/36 次。用 684 次配对运行诊断单步、分块、遮挡和动作恢复失败。 | Implemented calibrated RGB-D waypoint imitation, completing 16/36 held-out simulation trials. Diagnosed direct-policy, chunking, occlusion and recovery failures across 684 paired runs. |
+| Robot Learning | 采集 192 条 MuJoCo Panda RGB-D 专家轨迹，保留 24 条失败轨迹，并按完整 episode 与场景切分。在 RTX 4060 上以三个训练种子对照状态 BC、直接视觉 CNN 和轻量动作分块。 | Collected 192 MuJoCo Panda RGB-D expert episodes, including 24 failures, and split by episode and scene. Trained state BC, direct vision CNNs, and lightweight action chunking on an RTX 4060 across three seeds. |
+| 具身智能 / 机器人软件 | 实现带固定外部技能时序的标定 RGB-D 航点 BC，在 36 个留出仿真场景中成功 16 次。在 684 次配对运行中记录并分析端到端视觉 CNN 的零成功结果。 | Implemented calibrated RGB-D waypoint BC with fixed external skill timing and completed 16/36 held-out simulation trials. Recorded and analyzed the end-to-end CNNs' zero-success results in a 684-rollout paired benchmark. |
 | AI Infra | 发布带轨迹哈希的数据版本、原始动作日志和训练权重，并验证 LeRobot v3 本地导出及 RGB-D 字段往返。 | Released hashed episode data, action logs and reproducible checkpoints, and verified local LeRobot v3 export and RGB-D value round trips. |
 | AI Agent | 审计语言任务运行时的执行约束和真值接口，将视觉策略输入、外部技能调度、故障注入和成功判定独立记录。 | Audited the language-driven robot runtime and documented separate policy observations, external skill timing, scripted disturbances and success verification. |
+
+项目结果与复现记录见 [v0.2.0-rc1](https://github.com/wjy-Jerry/RoboForge/releases/tag/v0.2.0-rc1) 和[留出评测报告](vision-learning.md)。
 
 ## v0.2 源码追问
 

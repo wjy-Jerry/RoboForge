@@ -1,73 +1,83 @@
 # RoboForge
 
-## v0.2.0-rc1 · Vision policy evaluation
-
-The vision candidate adds 192 synchronized RGB-D expert episodes, CUDA-trained
-state and image policy baselines, learned action chunks, calibrated RGB-D waypoint
-imitation, and a fixed 684-rollout benchmark. The three direct CNN policy
-families reached 0/36 per training seed. The RGB-D waypoint model completed
-16/36 using an external skill schedule and camera-derived targets. The released
-recordings show a successful waypoint rollout and an unsuccessful direct CNN run.
-
-[Vision report and Quick Start](docs/vision-learning.md) ·
-[Dataset card](docs/vision-dataset.md) ·
-[Raw benchmark](evidence/vision/benchmark/rollouts.jsonl.gz) ·
-[v0.2.0-rc1 assets](https://github.com/wjy-Jerry/RoboForge/releases/tag/v0.2.0-rc1)
+RoboForge is a MuJoCo Franka Panda platform for language-driven manipulation,
+imitation learning, and reproducible policy evaluation. Development concluded
+with the frozen [v0.2.0-rc1 research candidate](https://github.com/wjy-Jerry/RoboForge/releases/tag/v0.2.0-rc1).
+[v0.1.0](https://github.com/wjy-Jerry/RoboForge/releases/tag/v0.1.0) is the stable release.
 
 ![Learned RGB-D waypoint execution, with actual policy camera, metric depth and joint commands](evidence/vision/demo-success/demo.gif)
 
-## v0.1 runtime and original benchmark
+This recording uses the learned RGB-D waypoint policy and a fixed external
+skill schedule on a validation seed. The [direct RGB-D CNN failure recording](evidence/vision/demo-failure/demo.gif)
+shows a separate run on that same seed. The [offline experiment console](https://github.com/wjy-Jerry/RoboForge/releases/download/v0.2.0-rc1/vision-experiment-console.html)
+includes both recordings, action traces, training curves, and scenario filters.
 
-RoboForge runs a simulated Franka Panda from a language instruction through a typed
-sort plan, contact-based manipulation, failure diagnosis and optional retry. It
-records expert episodes and trains a small PyTorch behavior cloning policy that
-executes in fresh MuJoCo episodes.
+## Vision results
 
-![A recorded RGB-D pick, recovery and two-cube sort](evidence/demo/demo.gif)
+The candidate collected 192 synchronized RGB-D expert episodes, including
+24 failures, and retained all 684 benchmark rollouts. Each evaluation variant
+ran on the same 36 held-out scenarios.
 
-## Quick start
+| Policy | Successful held-out rollouts |
+|---|---:|
+| State MLP BC with privileged simulator inputs and external phase | 17/36, 16/36, 20/36 across three training seeds |
+| Direct RGB CNN, RGB-D CNN, and lightweight RGB-D action-chunk CNN | 0/36 for every architecture and training seed |
+| Calibrated RGB-D waypoint BC with fixed external skill timing | 16/36 in one training run |
 
-Use Python 3.10–3.12. The default demo uses a deterministic planner and CPU physics.
+### Known limitations
+
+- The waypoint model uses an initial camera view and executes a fixed sequence.
+  It completed 6/6 position cases, 6/6 color/geometry cases, and 4/6 shifted-camera
+  cases. It completed 0/6 in each of the low-friction cylinder, relocation, and
+  grasp-slip groups.
+- The direct CNNs use images, robot proprioception, the previous command, and a
+  task code. Their held-out task success was zero. The recovery variants ran
+  108 trials, attempted one retry, and recorded zero successful recoveries.
+- Simulator state is used by the expert, privileged state baseline, fault
+  injection, and post-rollout success checks. The evaluation covers a simulated
+  Panda and single-object sorting into lane-specific targets.
+
+[Experiment report and reproductions](docs/vision-learning.md) ·
+[Benchmark summary](evidence/vision/benchmark/summary.json) ·
+[Raw rollout logs](evidence/vision/benchmark/rollouts.jsonl.gz) ·
+[Training logs](evidence/vision/training)
+
+## Downloads
+
+| Asset | What it contains |
+|---|---|
+| [RGB-D dataset](https://github.com/wjy-Jerry/RoboForge/releases/download/v0.2.0-rc1/vision-dataset-v1.zip) | Episode archives, splits, scene configurations, and failure labels. See the [dataset card](docs/vision-dataset.md). |
+| [Policy checkpoints](https://github.com/wjy-Jerry/RoboForge/releases/download/v0.2.0-rc1/vision-checkpoints-rc1.zip) | 15 trained checkpoints and their training logs |
+| [SHA-256 checksums](https://github.com/wjy-Jerry/RoboForge/releases/download/v0.2.0-rc1/vision-assets-sha256.txt) | Dataset and checkpoint archive verification |
+
+## Quick Start
+
+Use Python 3.10 in an activated virtual environment. The waypoint demo runs
+on CPU with an OpenGL rendering context.
 
 ```sh
+git clone --depth 1 --branch v0.2.0-rc1 https://github.com/wjy-Jerry/RoboForge.git
+cd RoboForge
+python -m pip install --index-url https://download.pytorch.org/whl/cpu "torch==2.9.1"
 python -m pip install -e ".[test]"
 roboforge demo --instruction "sort red then blue" --seed 4
-python -m pytest -q
 ```
 
-Headless Linux can use `xvfb-run -a python -m pytest -q` with Mesa and Xvfb installed.
-On native Windows with a working OpenGL driver, use the commands as shown. To record
-the RGB-D failure and recovery sequence in the GIF, run the following.
+The preceding block runs the v0.1 scripted sorting smoke test. Save the
+[checkpoint archive](https://github.com/wjy-Jerry/RoboForge/releases/download/v0.2.0-rc1/vision-checkpoints-rc1.zip)
+in the checkout and run the learned v0.2 waypoint policy. The command writes
+the validation recording to `runs/vision-demo/demo.gif` and its trace to
+`runs/vision-demo/trace.json`.
 
 ```sh
-roboforge demo --instruction "sort red then blue" --seed 9240 --perception rgbd --perturbation relocate --output runs/demo
-roboforge demo --seed 4 --snapshot runs/pause.json --pause-after 1
-roboforge demo --resume runs/pause.json
+python -m zipfile -e vision-checkpoints-rc1.zip runs
+python -m roboforge.vision_demo runs/checkpoints/waypoint-7/best.pt runs/vision-demo --waypoint
 ```
 
-The rule grammar accepts `sort red`, `sort blue`, `sort both`, either two-color
-ordering, and commands such as `分拣红色再蓝色`. An optional local Qwen planner scores
-five typed choices, including rejection. A model failure appears in the trace.
-The RGB-D mode localizes colored cubes from pixels and metric depth. It uses
-simulator state for grasp and placement verification. State mode also reads
-simulator object positions for control and is a **privileged-state baseline**.
-
-## Selected results
-
-| Variant | Nominal | Wide | Relocation | Grasp slip | Occlusion | Total |
-|---|---:|---:|---:|---:|---:|---:|
-| Rule, state, no retry | 8/8 | 8/8 | 0/8 | 0/8 | 8/8 | 24/40 |
-| Rule, state, recovery | 8/8 | 8/8 | 8/8 | 8/8 | 8/8 | 40/40 |
-| Rule, RGB-D, recovery | 8/8 | 6/8 | 6/8 | 8/8 | 0/8 | 28/40 |
-| Local Qwen, state, no retry | 6/8 | 6/8 | 0/8 | 0/8 | 6/8 | 18/40 |
-| Local Qwen, state, recovery | 6/8 | 6/8 | 6/8 | 6/8 | 6/8 | 30/40 |
-| State BC, 50 demonstrations | 8/8 | 8/8 | 0/8 | 0/8 | 8/8 | 24/40 |
-| State BC, 10 demonstrations | 8/8 | 8/8 | 0/8 | 0/8 | 8/8 | 24/40 |
-
-Eight held-out seeds per scenario and 280 scheduled runs. The local language model
-was correct on three of four distinct benchmark instructions. The environment
-repeats those instructions across seeds. See the [protocol](evidence/benchmark/protocol.json),
-[episode logs](evidence/benchmark/episodes.jsonl) and [results](docs/results.md).
+Run `python -m pytest -ra` on native Windows with a working OpenGL driver.
+On headless Linux with Mesa and Xvfb, prefix the vision demo and the test
+command with `xvfb-run -a`. GitHub Actions exercises rendering on Linux and
+runs the non-rendering suite on its Windows runners.
 
 ## Project guide
 
@@ -75,19 +85,9 @@ repeats those instructions across seeds. See the [protocol](evidence/benchmark/p
 |---|---|
 | Architecture and design decisions | [Architecture](docs/architecture.md) |
 | Framework research and platform probes | [Technology selection](docs/technology.md) |
-| Dataset, training and benchmark reproduction | [Experiment report](docs/results.md) |
-| Offline replay and comparison | [Experiment console source](roboforge/console.py) |
+| v0.1 runtime, original Quick Start, and 280-run benchmark | [Stable README](https://github.com/wjy-Jerry/RoboForge/blob/v0.1.0/README.md) · [Original report](docs/results.md) |
+| v0.1 stable and v0.2 experimental history | [Stable branch](https://github.com/wjy-Jerry/RoboForge/tree/stable/v0.1) · [Vision branch](https://github.com/wjy-Jerry/RoboForge/tree/feat/vision-policy-learning) |
 | Résumé material and source-based interview questions | [Career package](docs/career.md) |
 | Asset attribution | [Third-party assets](THIRD_PARTY.md) |
-
-Open the generated HTML console locally for replay, skill attempts, camera views,
-scenario comparisons and training curves. The repository contains the source,
-logs, manifests and simulation media. Experiments generate data and checkpoints
-in local run folders.
-
-```sh
-roboforge console evidence/demo evidence/benchmark/summary.json evidence/training.png runs/console.html
-roboforge replay evidence/demo/trajectory.npz runs/demo-replay.gif
-```
 
 Licensed under [Apache 2.0](LICENSE).
