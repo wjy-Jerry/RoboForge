@@ -45,6 +45,7 @@ def test_real_contact_sort_and_grasp_recovery(sim):
     assert sim.placed("red") and sim.placed("blue")
 
 
+@pytest.mark.rendering
 def test_rgbd_localization_and_occlusion(sim):
     sim.reset(4)
     for color in ("red", "blue"):
@@ -54,6 +55,7 @@ def test_rgbd_localization_and_occlusion(sim):
         rgbd_location(sim, "red")
 
 
+@pytest.mark.rendering
 def test_rgbd_recovery_after_target_moves(sim):
     result = episode(sim, rule_plan("sort both"), 9240, perturbation="relocate", percept="rgbd")
     assert result["success"]

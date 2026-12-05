@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "roboforge"
-version = "0.1.0"
+version = "0.2.0rc1"
 description = "Physics-based robot skills, imitation learning and reproducible policy evaluation"
 requires-python = ">=3.10"
 dependencies = ["mujoco==3.3.7", "numpy>=1.26,<3", "pillow>=11,<13"]
@@ -13,6 +13,7 @@ dependencies = ["mujoco==3.3.7", "numpy>=1.26,<3", "pillow>=11,<13"]
 learning = ["torch>=2.6,<3", "matplotlib>=3.8,<4"]
 llm = ["transformers>=4.51,<5", "torch>=2.6,<3"]
 test = ["pytest>=8,<9"]
+lerobot = ["lerobot==0.4.4"]
 
 [project.scripts]
 roboforge = "roboforge.cli:main"
@@ -22,3 +23,6 @@ roboforge = ["assets/panda/*", "assets/panda/assets/*"]
 
 [tool.setuptools.packages.find]
 include = ["roboforge*"]
+
+[tool.pytest.ini_options]
+markers = ["rendering: uses a real MuJoCo OpenGL rendering context"]
