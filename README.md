@@ -58,8 +58,8 @@ on CPU with an OpenGL rendering context.
 ```sh
 git clone --depth 1 --branch v0.2.0-rc1 https://github.com/wjy-Jerry/RoboForge.git
 cd RoboForge
-python -m pip install --index-url https://download.pytorch.org/whl/cpu "torch==2.9.1"
 python -m pip install -e ".[test]"
+python -m pip install --index-url https://download.pytorch.org/whl/cpu "torch==2.9.1"
 roboforge demo --instruction "sort red then blue" --seed 4
 ```
 
