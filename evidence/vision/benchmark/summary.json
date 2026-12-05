@@ -1,0 +1,1674 @@
+{
+  "expert": {
+    "all": {
+      "n": 36,
+      "successes": 18,
+      "task_success_rate": 0.5,
+      "generalization_rate": 0.6666666666666666,
+      "collision_rate": 0.1388888888888889,
+      "recovery_count": 0,
+      "recovery_successes": 0,
+      "recovery_rate": null,
+      "latency_p50_ms": null,
+      "latency_p95_ms": null
+    },
+    "scenarios": {
+      "test-position/none": {
+        "n": 6,
+        "successes": 6,
+        "task_success_rate": 1.0,
+        "generalization_rate": null,
+        "collision_rate": 0.0,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": null,
+        "latency_p95_ms": null
+      },
+      "test-appearance/none": {
+        "n": 6,
+        "successes": 6,
+        "task_success_rate": 1.0,
+        "generalization_rate": 1.0,
+        "collision_rate": 0.0,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": null,
+        "latency_p95_ms": null
+      },
+      "test-camera/none": {
+        "n": 6,
+        "successes": 6,
+        "task_success_rate": 1.0,
+        "generalization_rate": 1.0,
+        "collision_rate": 0.0,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": null,
+        "latency_p95_ms": null
+      },
+      "test-dynamics/none": {
+        "n": 6,
+        "successes": 0,
+        "task_success_rate": 0.0,
+        "generalization_rate": 0.0,
+        "collision_rate": 0.8333333333333334,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": null,
+        "latency_p95_ms": null
+      },
+      "test-position/relocate": {
+        "n": 6,
+        "successes": 0,
+        "task_success_rate": 0.0,
+        "generalization_rate": null,
+        "collision_rate": 0.0,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": null,
+        "latency_p95_ms": null
+      },
+      "test-position/grasp-slip": {
+        "n": 6,
+        "successes": 0,
+        "task_success_rate": 0.0,
+        "generalization_rate": null,
+        "collision_rate": 0.0,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": null,
+        "latency_p95_ms": null
+      }
+    }
+  },
+  "state-7": {
+    "all": {
+      "n": 36,
+      "successes": 17,
+      "task_success_rate": 0.4722222222222222,
+      "generalization_rate": 0.6111111111111112,
+      "collision_rate": 0.05555555555555555,
+      "recovery_count": 0,
+      "recovery_successes": 0,
+      "recovery_rate": null,
+      "latency_p50_ms": 0.1318,
+      "latency_p95_ms": 0.17548999999999998
+    },
+    "scenarios": {
+      "test-position/none": {
+        "n": 6,
+        "successes": 6,
+        "task_success_rate": 1.0,
+        "generalization_rate": null,
+        "collision_rate": 0.0,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": 0.1332,
+        "latency_p95_ms": 0.17092499999999994
+      },
+      "test-appearance/none": {
+        "n": 6,
+        "successes": 6,
+        "task_success_rate": 1.0,
+        "generalization_rate": 1.0,
+        "collision_rate": 0.0,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": 0.133,
+        "latency_p95_ms": 0.17835999999999994
+      },
+      "test-camera/none": {
+        "n": 6,
+        "successes": 5,
+        "task_success_rate": 0.8333333333333334,
+        "generalization_rate": 0.8333333333333334,
+        "collision_rate": 0.0,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": 0.1327,
+        "latency_p95_ms": 0.19842999999999997
+      },
+      "test-dynamics/none": {
+        "n": 6,
+        "successes": 0,
+        "task_success_rate": 0.0,
+        "generalization_rate": 0.0,
+        "collision_rate": 0.16666666666666666,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": 0.1297,
+        "latency_p95_ms": 0.16496999999999998
+      },
+      "test-position/relocate": {
+        "n": 6,
+        "successes": 0,
+        "task_success_rate": 0.0,
+        "generalization_rate": null,
+        "collision_rate": 0.16666666666666666,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": 0.1292,
+        "latency_p95_ms": 0.17114500000000002
+      },
+      "test-position/grasp-slip": {
+        "n": 6,
+        "successes": 0,
+        "task_success_rate": 0.0,
+        "generalization_rate": null,
+        "collision_rate": 0.0,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": 0.1304,
+        "latency_p95_ms": 0.15569
+      }
+    }
+  },
+  "state-17": {
+    "all": {
+      "n": 36,
+      "successes": 16,
+      "task_success_rate": 0.4444444444444444,
+      "generalization_rate": 0.6111111111111112,
+      "collision_rate": 0.19444444444444445,
+      "recovery_count": 0,
+      "recovery_successes": 0,
+      "recovery_rate": null,
+      "latency_p50_ms": 0.1333,
+      "latency_p95_ms": 0.19353000000000012
+    },
+    "scenarios": {
+      "test-position/none": {
+        "n": 6,
+        "successes": 5,
+        "task_success_rate": 0.8333333333333334,
+        "generalization_rate": null,
+        "collision_rate": 0.16666666666666666,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": 0.1408,
+        "latency_p95_ms": 0.21059999999999995
+      },
+      "test-appearance/none": {
+        "n": 6,
+        "successes": 6,
+        "task_success_rate": 1.0,
+        "generalization_rate": 1.0,
+        "collision_rate": 0.0,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": 0.1333,
+        "latency_p95_ms": 0.17578999999999992
+      },
+      "test-camera/none": {
+        "n": 6,
+        "successes": 5,
+        "task_success_rate": 0.8333333333333334,
+        "generalization_rate": 0.8333333333333334,
+        "collision_rate": 0.16666666666666666,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": 0.1342,
+        "latency_p95_ms": 0.21450500000000003
+      },
+      "test-dynamics/none": {
+        "n": 6,
+        "successes": 0,
+        "task_success_rate": 0.0,
+        "generalization_rate": 0.0,
+        "collision_rate": 0.5,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": 0.1307,
+        "latency_p95_ms": 0.18425
+      },
+      "test-position/relocate": {
+        "n": 6,
+        "successes": 0,
+        "task_success_rate": 0.0,
+        "generalization_rate": null,
+        "collision_rate": 0.0,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": 0.1295,
+        "latency_p95_ms": 0.16465999999999995
+      },
+      "test-position/grasp-slip": {
+        "n": 6,
+        "successes": 0,
+        "task_success_rate": 0.0,
+        "generalization_rate": null,
+        "collision_rate": 0.3333333333333333,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": 0.1322,
+        "latency_p95_ms": 0.183905
+      }
+    }
+  },
+  "state-27": {
+    "all": {
+      "n": 36,
+      "successes": 20,
+      "task_success_rate": 0.5555555555555556,
+      "generalization_rate": 0.7777777777777778,
+      "collision_rate": 0.05555555555555555,
+      "recovery_count": 0,
+      "recovery_successes": 0,
+      "recovery_rate": null,
+      "latency_p50_ms": 0.1322,
+      "latency_p95_ms": 0.18195500000000003
+    },
+    "scenarios": {
+      "test-position/none": {
+        "n": 6,
+        "successes": 6,
+        "task_success_rate": 1.0,
+        "generalization_rate": null,
+        "collision_rate": 0.0,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": 0.1325,
+        "latency_p95_ms": 0.18092999999999998
+      },
+      "test-appearance/none": {
+        "n": 6,
+        "successes": 6,
+        "task_success_rate": 1.0,
+        "generalization_rate": 1.0,
+        "collision_rate": 0.0,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": 0.1324,
+        "latency_p95_ms": 0.17432999999999996
+      },
+      "test-camera/none": {
+        "n": 6,
+        "successes": 6,
+        "task_success_rate": 1.0,
+        "generalization_rate": 1.0,
+        "collision_rate": 0.0,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": 0.1331,
+        "latency_p95_ms": 0.175
+      },
+      "test-dynamics/none": {
+        "n": 6,
+        "successes": 2,
+        "task_success_rate": 0.3333333333333333,
+        "generalization_rate": 0.3333333333333333,
+        "collision_rate": 0.3333333333333333,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": 0.13085,
+        "latency_p95_ms": 0.189495
+      },
+      "test-position/relocate": {
+        "n": 6,
+        "successes": 0,
+        "task_success_rate": 0.0,
+        "generalization_rate": null,
+        "collision_rate": 0.0,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": 0.12925,
+        "latency_p95_ms": 0.16852499999999998
+      },
+      "test-position/grasp-slip": {
+        "n": 6,
+        "successes": 0,
+        "task_success_rate": 0.0,
+        "generalization_rate": null,
+        "collision_rate": 0.0,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": 0.1335,
+        "latency_p95_ms": 0.1937949999999999
+      }
+    }
+  },
+  "rgb-7": {
+    "all": {
+      "n": 36,
+      "successes": 0,
+      "task_success_rate": 0.0,
+      "generalization_rate": 0.0,
+      "collision_rate": 0.5277777777777778,
+      "recovery_count": 0,
+      "recovery_successes": 0,
+      "recovery_rate": null,
+      "latency_p50_ms": 0.9807,
+      "latency_p95_ms": 1.8477999999999997
+    },
+    "scenarios": {
+      "test-position/none": {
+        "n": 6,
+        "successes": 0,
+        "task_success_rate": 0.0,
+        "generalization_rate": null,
+        "collision_rate": 0.5,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": 0.8304,
+        "latency_p95_ms": 1.35654
+      },
+      "test-appearance/none": {
+        "n": 6,
+        "successes": 0,
+        "task_success_rate": 0.0,
+        "generalization_rate": 0.0,
+        "collision_rate": 0.16666666666666666,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": 1.0477,
+        "latency_p95_ms": 2.07265
+      },
+      "test-camera/none": {
+        "n": 6,
+        "successes": 0,
+        "task_success_rate": 0.0,
+        "generalization_rate": 0.0,
+        "collision_rate": 0.6666666666666666,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": 0.9453,
+        "latency_p95_ms": 1.58312
+      },
+      "test-dynamics/none": {
+        "n": 6,
+        "successes": 0,
+        "task_success_rate": 0.0,
+        "generalization_rate": 0.0,
+        "collision_rate": 0.3333333333333333,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": 1.0723,
+        "latency_p95_ms": 1.936975
+      },
+      "test-position/relocate": {
+        "n": 6,
+        "successes": 0,
+        "task_success_rate": 0.0,
+        "generalization_rate": null,
+        "collision_rate": 0.8333333333333334,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": 0.98345,
+        "latency_p95_ms": 1.832725
+      },
+      "test-position/grasp-slip": {
+        "n": 6,
+        "successes": 0,
+        "task_success_rate": 0.0,
+        "generalization_rate": null,
+        "collision_rate": 0.6666666666666666,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": 1.0288,
+        "latency_p95_ms": 1.7578699999999996
+      }
+    }
+  },
+  "rgb-17": {
+    "all": {
+      "n": 36,
+      "successes": 0,
+      "task_success_rate": 0.0,
+      "generalization_rate": 0.0,
+      "collision_rate": 0.16666666666666666,
+      "recovery_count": 0,
+      "recovery_successes": 0,
+      "recovery_rate": null,
+      "latency_p50_ms": 0.7981,
+      "latency_p95_ms": 1.384135
+    },
+    "scenarios": {
+      "test-position/none": {
+        "n": 6,
+        "successes": 0,
+        "task_success_rate": 0.0,
+        "generalization_rate": null,
+        "collision_rate": 0.0,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": 0.76255,
+        "latency_p95_ms": 1.24615
+      },
+      "test-appearance/none": {
+        "n": 6,
+        "successes": 0,
+        "task_success_rate": 0.0,
+        "generalization_rate": 0.0,
+        "collision_rate": 0.3333333333333333,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": 0.76425,
+        "latency_p95_ms": 1.2039999999999997
+      },
+      "test-camera/none": {
+        "n": 6,
+        "successes": 0,
+        "task_success_rate": 0.0,
+        "generalization_rate": 0.0,
+        "collision_rate": 0.5,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": 0.7812,
+        "latency_p95_ms": 1.27242
+      },
+      "test-dynamics/none": {
+        "n": 6,
+        "successes": 0,
+        "task_success_rate": 0.0,
+        "generalization_rate": 0.0,
+        "collision_rate": 0.0,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": 0.8823,
+        "latency_p95_ms": 2.04945
+      },
+      "test-position/relocate": {
+        "n": 6,
+        "successes": 0,
+        "task_success_rate": 0.0,
+        "generalization_rate": null,
+        "collision_rate": 0.16666666666666666,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": 0.85975,
+        "latency_p95_ms": 1.4692449999999997
+      },
+      "test-position/grasp-slip": {
+        "n": 6,
+        "successes": 0,
+        "task_success_rate": 0.0,
+        "generalization_rate": null,
+        "collision_rate": 0.0,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": 0.7704,
+        "latency_p95_ms": 1.2282
+      }
+    }
+  },
+  "rgb-27": {
+    "all": {
+      "n": 36,
+      "successes": 0,
+      "task_success_rate": 0.0,
+      "generalization_rate": 0.0,
+      "collision_rate": 0.7222222222222222,
+      "recovery_count": 0,
+      "recovery_successes": 0,
+      "recovery_rate": null,
+      "latency_p50_ms": 0.7378,
+      "latency_p95_ms": 1.13315
+    },
+    "scenarios": {
+      "test-position/none": {
+        "n": 6,
+        "successes": 0,
+        "task_success_rate": 0.0,
+        "generalization_rate": null,
+        "collision_rate": 0.5,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": 0.7522,
+        "latency_p95_ms": 1.1577549999999994
+      },
+      "test-appearance/none": {
+        "n": 6,
+        "successes": 0,
+        "task_success_rate": 0.0,
+        "generalization_rate": 0.0,
+        "collision_rate": 0.8333333333333334,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": 0.73095,
+        "latency_p95_ms": 1.10888
+      },
+      "test-camera/none": {
+        "n": 6,
+        "successes": 0,
+        "task_success_rate": 0.0,
+        "generalization_rate": 0.0,
+        "collision_rate": 1.0,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": 0.7189,
+        "latency_p95_ms": 1.1333000000000002
+      },
+      "test-dynamics/none": {
+        "n": 6,
+        "successes": 0,
+        "task_success_rate": 0.0,
+        "generalization_rate": 0.0,
+        "collision_rate": 1.0,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": 0.7785,
+        "latency_p95_ms": 1.16395
+      },
+      "test-position/relocate": {
+        "n": 6,
+        "successes": 0,
+        "task_success_rate": 0.0,
+        "generalization_rate": null,
+        "collision_rate": 0.5,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": 0.7298,
+        "latency_p95_ms": 1.12639
+      },
+      "test-position/grasp-slip": {
+        "n": 6,
+        "successes": 0,
+        "task_success_rate": 0.0,
+        "generalization_rate": null,
+        "collision_rate": 0.5,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": 0.74385,
+        "latency_p95_ms": 1.13268
+      }
+    }
+  },
+  "rgbd-7": {
+    "all": {
+      "n": 36,
+      "successes": 0,
+      "task_success_rate": 0.0,
+      "generalization_rate": 0.0,
+      "collision_rate": 0.2222222222222222,
+      "recovery_count": 0,
+      "recovery_successes": 0,
+      "recovery_rate": null,
+      "latency_p50_ms": 0.9255,
+      "latency_p95_ms": 1.4799249999999995
+    },
+    "scenarios": {
+      "test-position/none": {
+        "n": 6,
+        "successes": 0,
+        "task_success_rate": 0.0,
+        "generalization_rate": null,
+        "collision_rate": 0.0,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": 0.93545,
+        "latency_p95_ms": 2.000275
+      },
+      "test-appearance/none": {
+        "n": 6,
+        "successes": 0,
+        "task_success_rate": 0.0,
+        "generalization_rate": 0.0,
+        "collision_rate": 0.0,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": 0.7966,
+        "latency_p95_ms": 1.231875
+      },
+      "test-camera/none": {
+        "n": 6,
+        "successes": 0,
+        "task_success_rate": 0.0,
+        "generalization_rate": 0.0,
+        "collision_rate": 1.0,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": 0.7619,
+        "latency_p95_ms": 0.96798
+      },
+      "test-dynamics/none": {
+        "n": 6,
+        "successes": 0,
+        "task_success_rate": 0.0,
+        "generalization_rate": 0.0,
+        "collision_rate": 0.0,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": 0.96175,
+        "latency_p95_ms": 1.395175
+      },
+      "test-position/relocate": {
+        "n": 6,
+        "successes": 0,
+        "task_success_rate": 0.0,
+        "generalization_rate": null,
+        "collision_rate": 0.16666666666666666,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": 0.9339,
+        "latency_p95_ms": 1.3484399999999996
+      },
+      "test-position/grasp-slip": {
+        "n": 6,
+        "successes": 0,
+        "task_success_rate": 0.0,
+        "generalization_rate": null,
+        "collision_rate": 0.16666666666666666,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": 1.0257,
+        "latency_p95_ms": 1.5543899999999995
+      }
+    }
+  },
+  "rgbd-7-recovery": {
+    "all": {
+      "n": 36,
+      "successes": 0,
+      "task_success_rate": 0.0,
+      "generalization_rate": 0.0,
+      "collision_rate": 0.2222222222222222,
+      "recovery_count": 0,
+      "recovery_successes": 0,
+      "recovery_rate": null,
+      "latency_p50_ms": 0.89385,
+      "latency_p95_ms": 1.3792699999999998
+    },
+    "scenarios": {
+      "test-position/none": {
+        "n": 6,
+        "successes": 0,
+        "task_success_rate": 0.0,
+        "generalization_rate": null,
+        "collision_rate": 0.0,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": 1.0471,
+        "latency_p95_ms": 1.604325
+      },
+      "test-appearance/none": {
+        "n": 6,
+        "successes": 0,
+        "task_success_rate": 0.0,
+        "generalization_rate": 0.0,
+        "collision_rate": 0.0,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": 0.93515,
+        "latency_p95_ms": 1.3826
+      },
+      "test-camera/none": {
+        "n": 6,
+        "successes": 0,
+        "task_success_rate": 0.0,
+        "generalization_rate": 0.0,
+        "collision_rate": 1.0,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": 1.0461,
+        "latency_p95_ms": 1.64002
+      },
+      "test-dynamics/none": {
+        "n": 6,
+        "successes": 0,
+        "task_success_rate": 0.0,
+        "generalization_rate": 0.0,
+        "collision_rate": 0.0,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": 0.85355,
+        "latency_p95_ms": 1.3196
+      },
+      "test-position/relocate": {
+        "n": 6,
+        "successes": 0,
+        "task_success_rate": 0.0,
+        "generalization_rate": null,
+        "collision_rate": 0.16666666666666666,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": 0.76705,
+        "latency_p95_ms": 1.144184999999999
+      },
+      "test-position/grasp-slip": {
+        "n": 6,
+        "successes": 0,
+        "task_success_rate": 0.0,
+        "generalization_rate": null,
+        "collision_rate": 0.16666666666666666,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": 0.7536,
+        "latency_p95_ms": 1.0248
+      }
+    }
+  },
+  "rgbd-17": {
+    "all": {
+      "n": 36,
+      "successes": 0,
+      "task_success_rate": 0.0,
+      "generalization_rate": 0.0,
+      "collision_rate": 0.6388888888888888,
+      "recovery_count": 0,
+      "recovery_successes": 0,
+      "recovery_rate": null,
+      "latency_p50_ms": 0.759,
+      "latency_p95_ms": 1.0729099999999998
+    },
+    "scenarios": {
+      "test-position/none": {
+        "n": 6,
+        "successes": 0,
+        "task_success_rate": 0.0,
+        "generalization_rate": null,
+        "collision_rate": 0.5,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": 0.7497,
+        "latency_p95_ms": 0.9859349999999999
+      },
+      "test-appearance/none": {
+        "n": 6,
+        "successes": 0,
+        "task_success_rate": 0.0,
+        "generalization_rate": 0.0,
+        "collision_rate": 0.5,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": 0.754,
+        "latency_p95_ms": 1.02104
+      },
+      "test-camera/none": {
+        "n": 6,
+        "successes": 0,
+        "task_success_rate": 0.0,
+        "generalization_rate": 0.0,
+        "collision_rate": 1.0,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": 0.8326,
+        "latency_p95_ms": 1.240325
+      },
+      "test-dynamics/none": {
+        "n": 6,
+        "successes": 0,
+        "task_success_rate": 0.0,
+        "generalization_rate": 0.0,
+        "collision_rate": 0.5,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": 0.7647,
+        "latency_p95_ms": 1.1468949999999998
+      },
+      "test-position/relocate": {
+        "n": 6,
+        "successes": 0,
+        "task_success_rate": 0.0,
+        "generalization_rate": null,
+        "collision_rate": 0.5,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": 0.75305,
+        "latency_p95_ms": 0.9763
+      },
+      "test-position/grasp-slip": {
+        "n": 6,
+        "successes": 0,
+        "task_success_rate": 0.0,
+        "generalization_rate": null,
+        "collision_rate": 0.8333333333333334,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": 0.7705,
+        "latency_p95_ms": 1.0155649999999998
+      }
+    }
+  },
+  "rgbd-17-recovery": {
+    "all": {
+      "n": 36,
+      "successes": 0,
+      "task_success_rate": 0.0,
+      "generalization_rate": 0.0,
+      "collision_rate": 0.6388888888888888,
+      "recovery_count": 0,
+      "recovery_successes": 0,
+      "recovery_rate": null,
+      "latency_p50_ms": 0.75645,
+      "latency_p95_ms": 1.013275
+    },
+    "scenarios": {
+      "test-position/none": {
+        "n": 6,
+        "successes": 0,
+        "task_success_rate": 0.0,
+        "generalization_rate": null,
+        "collision_rate": 0.5,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": 0.75435,
+        "latency_p95_ms": 1.02178
+      },
+      "test-appearance/none": {
+        "n": 6,
+        "successes": 0,
+        "task_success_rate": 0.0,
+        "generalization_rate": 0.0,
+        "collision_rate": 0.5,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": 0.7527,
+        "latency_p95_ms": 1.020625
+      },
+      "test-camera/none": {
+        "n": 6,
+        "successes": 0,
+        "task_success_rate": 0.0,
+        "generalization_rate": 0.0,
+        "collision_rate": 1.0,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": 0.7873,
+        "latency_p95_ms": 1.01715
+      },
+      "test-dynamics/none": {
+        "n": 6,
+        "successes": 0,
+        "task_success_rate": 0.0,
+        "generalization_rate": 0.0,
+        "collision_rate": 0.5,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": 0.74975,
+        "latency_p95_ms": 0.9878499999999997
+      },
+      "test-position/relocate": {
+        "n": 6,
+        "successes": 0,
+        "task_success_rate": 0.0,
+        "generalization_rate": null,
+        "collision_rate": 0.5,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": 0.75685,
+        "latency_p95_ms": 0.983025
+      },
+      "test-position/grasp-slip": {
+        "n": 6,
+        "successes": 0,
+        "task_success_rate": 0.0,
+        "generalization_rate": null,
+        "collision_rate": 0.8333333333333334,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": 0.77875,
+        "latency_p95_ms": 1.0502349999999998
+      }
+    }
+  },
+  "rgbd-27": {
+    "all": {
+      "n": 36,
+      "successes": 0,
+      "task_success_rate": 0.0,
+      "generalization_rate": 0.0,
+      "collision_rate": 1.0,
+      "recovery_count": 0,
+      "recovery_successes": 0,
+      "recovery_rate": null,
+      "latency_p50_ms": 0.7702,
+      "latency_p95_ms": 1.1587
+    },
+    "scenarios": {
+      "test-position/none": {
+        "n": 6,
+        "successes": 0,
+        "task_success_rate": 0.0,
+        "generalization_rate": null,
+        "collision_rate": 1.0,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": 0.817,
+        "latency_p95_ms": 1.275925
+      },
+      "test-appearance/none": {
+        "n": 6,
+        "successes": 0,
+        "task_success_rate": 0.0,
+        "generalization_rate": 0.0,
+        "collision_rate": 1.0,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": 0.77955,
+        "latency_p95_ms": 1.065025
+      },
+      "test-camera/none": {
+        "n": 6,
+        "successes": 0,
+        "task_success_rate": 0.0,
+        "generalization_rate": 0.0,
+        "collision_rate": 1.0,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": 0.7626,
+        "latency_p95_ms": 1.0686
+      },
+      "test-dynamics/none": {
+        "n": 6,
+        "successes": 0,
+        "task_success_rate": 0.0,
+        "generalization_rate": 0.0,
+        "collision_rate": 1.0,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": 0.78,
+        "latency_p95_ms": 1.1508399999999999
+      },
+      "test-position/relocate": {
+        "n": 6,
+        "successes": 0,
+        "task_success_rate": 0.0,
+        "generalization_rate": null,
+        "collision_rate": 1.0,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": 0.7672,
+        "latency_p95_ms": 1.0698549999999993
+      },
+      "test-position/grasp-slip": {
+        "n": 6,
+        "successes": 0,
+        "task_success_rate": 0.0,
+        "generalization_rate": null,
+        "collision_rate": 1.0,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": 0.7569,
+        "latency_p95_ms": 1.1239799999999995
+      }
+    }
+  },
+  "rgbd-27-recovery": {
+    "all": {
+      "n": 36,
+      "successes": 0,
+      "task_success_rate": 0.0,
+      "generalization_rate": 0.0,
+      "collision_rate": 1.0,
+      "recovery_count": 1,
+      "recovery_successes": 0,
+      "recovery_rate": 0.0,
+      "latency_p50_ms": 0.761,
+      "latency_p95_ms": 1.0490199999999998
+    },
+    "scenarios": {
+      "test-position/none": {
+        "n": 6,
+        "successes": 0,
+        "task_success_rate": 0.0,
+        "generalization_rate": null,
+        "collision_rate": 1.0,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": 0.7527,
+        "latency_p95_ms": 0.98495
+      },
+      "test-appearance/none": {
+        "n": 6,
+        "successes": 0,
+        "task_success_rate": 0.0,
+        "generalization_rate": 0.0,
+        "collision_rate": 1.0,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": 0.75525,
+        "latency_p95_ms": 0.921225
+      },
+      "test-camera/none": {
+        "n": 6,
+        "successes": 0,
+        "task_success_rate": 0.0,
+        "generalization_rate": 0.0,
+        "collision_rate": 1.0,
+        "recovery_count": 1,
+        "recovery_successes": 0,
+        "recovery_rate": 0.0,
+        "latency_p50_ms": 0.79405,
+        "latency_p95_ms": 1.167084999999999
+      },
+      "test-dynamics/none": {
+        "n": 6,
+        "successes": 0,
+        "task_success_rate": 0.0,
+        "generalization_rate": 0.0,
+        "collision_rate": 1.0,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": 0.7858,
+        "latency_p95_ms": 1.3525249999999989
+      },
+      "test-position/relocate": {
+        "n": 6,
+        "successes": 0,
+        "task_success_rate": 0.0,
+        "generalization_rate": null,
+        "collision_rate": 1.0,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": 0.7582,
+        "latency_p95_ms": 1.077809999999999
+      },
+      "test-position/grasp-slip": {
+        "n": 6,
+        "successes": 0,
+        "task_success_rate": 0.0,
+        "generalization_rate": null,
+        "collision_rate": 1.0,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": 0.7569,
+        "latency_p95_ms": 0.97502
+      }
+    }
+  },
+  "chunk-7": {
+    "all": {
+      "n": 36,
+      "successes": 0,
+      "task_success_rate": 0.0,
+      "generalization_rate": 0.0,
+      "collision_rate": 0.2777777777777778,
+      "recovery_count": 0,
+      "recovery_successes": 0,
+      "recovery_rate": null,
+      "latency_p50_ms": 0.7812,
+      "latency_p95_ms": 1.0912599999999992
+    },
+    "scenarios": {
+      "test-position/none": {
+        "n": 6,
+        "successes": 0,
+        "task_success_rate": 0.0,
+        "generalization_rate": null,
+        "collision_rate": 0.16666666666666666,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": 0.79605,
+        "latency_p95_ms": 1.1305
+      },
+      "test-appearance/none": {
+        "n": 6,
+        "successes": 0,
+        "task_success_rate": 0.0,
+        "generalization_rate": 0.0,
+        "collision_rate": 0.5,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": 0.7713,
+        "latency_p95_ms": 1.1798
+      },
+      "test-camera/none": {
+        "n": 6,
+        "successes": 0,
+        "task_success_rate": 0.0,
+        "generalization_rate": 0.0,
+        "collision_rate": 0.0,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": 0.76995,
+        "latency_p95_ms": 0.994915
+      },
+      "test-dynamics/none": {
+        "n": 6,
+        "successes": 0,
+        "task_success_rate": 0.0,
+        "generalization_rate": 0.0,
+        "collision_rate": 0.5,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": 0.7888,
+        "latency_p95_ms": 1.1820599999999994
+      },
+      "test-position/relocate": {
+        "n": 6,
+        "successes": 0,
+        "task_success_rate": 0.0,
+        "generalization_rate": null,
+        "collision_rate": 0.3333333333333333,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": 0.774,
+        "latency_p95_ms": 1.013925
+      },
+      "test-position/grasp-slip": {
+        "n": 6,
+        "successes": 0,
+        "task_success_rate": 0.0,
+        "generalization_rate": null,
+        "collision_rate": 0.16666666666666666,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": 0.7928,
+        "latency_p95_ms": 1.1378799999999993
+      }
+    }
+  },
+  "chunk-17": {
+    "all": {
+      "n": 36,
+      "successes": 0,
+      "task_success_rate": 0.0,
+      "generalization_rate": 0.0,
+      "collision_rate": 0.25,
+      "recovery_count": 0,
+      "recovery_successes": 0,
+      "recovery_rate": null,
+      "latency_p50_ms": 0.8254,
+      "latency_p95_ms": 1.3206899999999988
+    },
+    "scenarios": {
+      "test-position/none": {
+        "n": 6,
+        "successes": 0,
+        "task_success_rate": 0.0,
+        "generalization_rate": null,
+        "collision_rate": 0.16666666666666666,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": 0.7654,
+        "latency_p95_ms": 0.9973199999999999
+      },
+      "test-appearance/none": {
+        "n": 6,
+        "successes": 0,
+        "task_success_rate": 0.0,
+        "generalization_rate": 0.0,
+        "collision_rate": 0.5,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": 0.7826,
+        "latency_p95_ms": 0.98465
+      },
+      "test-camera/none": {
+        "n": 6,
+        "successes": 0,
+        "task_success_rate": 0.0,
+        "generalization_rate": 0.0,
+        "collision_rate": 0.0,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": 0.7703,
+        "latency_p95_ms": 0.995775
+      },
+      "test-dynamics/none": {
+        "n": 6,
+        "successes": 0,
+        "task_success_rate": 0.0,
+        "generalization_rate": 0.0,
+        "collision_rate": 0.3333333333333333,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": 0.7655,
+        "latency_p95_ms": 1.0080500000000001
+      },
+      "test-position/relocate": {
+        "n": 6,
+        "successes": 0,
+        "task_success_rate": 0.0,
+        "generalization_rate": null,
+        "collision_rate": 0.0,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": 1.0507,
+        "latency_p95_ms": 1.540735
+      },
+      "test-position/grasp-slip": {
+        "n": 6,
+        "successes": 0,
+        "task_success_rate": 0.0,
+        "generalization_rate": null,
+        "collision_rate": 0.5,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": 1.07015,
+        "latency_p95_ms": 1.475695
+      }
+    }
+  },
+  "chunk-27": {
+    "all": {
+      "n": 36,
+      "successes": 0,
+      "task_success_rate": 0.0,
+      "generalization_rate": 0.0,
+      "collision_rate": 0.3333333333333333,
+      "recovery_count": 0,
+      "recovery_successes": 0,
+      "recovery_rate": null,
+      "latency_p50_ms": 1.06245,
+      "latency_p95_ms": 1.6248599999999997
+    },
+    "scenarios": {
+      "test-position/none": {
+        "n": 6,
+        "successes": 0,
+        "task_success_rate": 0.0,
+        "generalization_rate": null,
+        "collision_rate": 0.16666666666666666,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": 1.06235,
+        "latency_p95_ms": 1.68344
+      },
+      "test-appearance/none": {
+        "n": 6,
+        "successes": 0,
+        "task_success_rate": 0.0,
+        "generalization_rate": 0.0,
+        "collision_rate": 0.6666666666666666,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": 1.4329,
+        "latency_p95_ms": 1.91846
+      },
+      "test-camera/none": {
+        "n": 6,
+        "successes": 0,
+        "task_success_rate": 0.0,
+        "generalization_rate": 0.0,
+        "collision_rate": 0.16666666666666666,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": 1.30805,
+        "latency_p95_ms": 1.8748200000000002
+      },
+      "test-dynamics/none": {
+        "n": 6,
+        "successes": 0,
+        "task_success_rate": 0.0,
+        "generalization_rate": 0.0,
+        "collision_rate": 0.5,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": 1.0287,
+        "latency_p95_ms": 1.44535
+      },
+      "test-position/relocate": {
+        "n": 6,
+        "successes": 0,
+        "task_success_rate": 0.0,
+        "generalization_rate": null,
+        "collision_rate": 0.3333333333333333,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": 1.0218,
+        "latency_p95_ms": 1.41354
+      },
+      "test-position/grasp-slip": {
+        "n": 6,
+        "successes": 0,
+        "task_success_rate": 0.0,
+        "generalization_rate": null,
+        "collision_rate": 0.16666666666666666,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": 0.8343,
+        "latency_p95_ms": 1.348565
+      }
+    }
+  },
+  "rgbd-small": {
+    "all": {
+      "n": 36,
+      "successes": 0,
+      "task_success_rate": 0.0,
+      "generalization_rate": 0.0,
+      "collision_rate": 0.6388888888888888,
+      "recovery_count": 0,
+      "recovery_successes": 0,
+      "recovery_rate": null,
+      "latency_p50_ms": 0.9605,
+      "latency_p95_ms": 1.45335
+    },
+    "scenarios": {
+      "test-position/none": {
+        "n": 6,
+        "successes": 0,
+        "task_success_rate": 0.0,
+        "generalization_rate": null,
+        "collision_rate": 0.6666666666666666,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": 0.7899,
+        "latency_p95_ms": 1.241
+      },
+      "test-appearance/none": {
+        "n": 6,
+        "successes": 0,
+        "task_success_rate": 0.0,
+        "generalization_rate": 0.0,
+        "collision_rate": 0.6666666666666666,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": 0.78585,
+        "latency_p95_ms": 1.2733449999999995
+      },
+      "test-camera/none": {
+        "n": 6,
+        "successes": 0,
+        "task_success_rate": 0.0,
+        "generalization_rate": 0.0,
+        "collision_rate": 0.6666666666666666,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": 0.9298,
+        "latency_p95_ms": 1.568345
+      },
+      "test-dynamics/none": {
+        "n": 6,
+        "successes": 0,
+        "task_success_rate": 0.0,
+        "generalization_rate": 0.0,
+        "collision_rate": 1.0,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": 1.2206,
+        "latency_p95_ms": 1.7894
+      },
+      "test-position/relocate": {
+        "n": 6,
+        "successes": 0,
+        "task_success_rate": 0.0,
+        "generalization_rate": null,
+        "collision_rate": 0.3333333333333333,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": 1.05005,
+        "latency_p95_ms": 1.40335
+      },
+      "test-position/grasp-slip": {
+        "n": 6,
+        "successes": 0,
+        "task_success_rate": 0.0,
+        "generalization_rate": null,
+        "collision_rate": 0.5,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": 1.01255,
+        "latency_p95_ms": 1.4923
+      }
+    }
+  },
+  "rgbd-fixed": {
+    "all": {
+      "n": 36,
+      "successes": 0,
+      "task_success_rate": 0.0,
+      "generalization_rate": 0.0,
+      "collision_rate": 0.5277777777777778,
+      "recovery_count": 0,
+      "recovery_successes": 0,
+      "recovery_rate": null,
+      "latency_p50_ms": 0.7578,
+      "latency_p95_ms": 1.0448950000000001
+    },
+    "scenarios": {
+      "test-position/none": {
+        "n": 6,
+        "successes": 0,
+        "task_success_rate": 0.0,
+        "generalization_rate": null,
+        "collision_rate": 0.5,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": 0.7815,
+        "latency_p95_ms": 1.1704399999999997
+      },
+      "test-appearance/none": {
+        "n": 6,
+        "successes": 0,
+        "task_success_rate": 0.0,
+        "generalization_rate": 0.0,
+        "collision_rate": 0.6666666666666666,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": 0.7685,
+        "latency_p95_ms": 1.0947599999999997
+      },
+      "test-camera/none": {
+        "n": 6,
+        "successes": 0,
+        "task_success_rate": 0.0,
+        "generalization_rate": 0.0,
+        "collision_rate": 1.0,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": 0.753,
+        "latency_p95_ms": 0.9899399999999999
+      },
+      "test-dynamics/none": {
+        "n": 6,
+        "successes": 0,
+        "task_success_rate": 0.0,
+        "generalization_rate": 0.0,
+        "collision_rate": 0.3333333333333333,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": 0.7468,
+        "latency_p95_ms": 0.98645
+      },
+      "test-position/relocate": {
+        "n": 6,
+        "successes": 0,
+        "task_success_rate": 0.0,
+        "generalization_rate": null,
+        "collision_rate": 0.16666666666666666,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": 0.7619,
+        "latency_p95_ms": 1.0468000000000002
+      },
+      "test-position/grasp-slip": {
+        "n": 6,
+        "successes": 0,
+        "task_success_rate": 0.0,
+        "generalization_rate": null,
+        "collision_rate": 0.5,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": 0.7529,
+        "latency_p95_ms": 1.0268399999999998
+      }
+    }
+  },
+  "waypoint-7": {
+    "all": {
+      "n": 36,
+      "successes": 16,
+      "task_success_rate": 0.4444444444444444,
+      "generalization_rate": 0.5555555555555556,
+      "collision_rate": 0.0,
+      "recovery_count": 0,
+      "recovery_successes": 0,
+      "recovery_rate": null,
+      "latency_p50_ms": 0.77495,
+      "latency_p95_ms": 1.4382
+    },
+    "scenarios": {
+      "test-position/none": {
+        "n": 6,
+        "successes": 6,
+        "task_success_rate": 1.0,
+        "generalization_rate": null,
+        "collision_rate": 0.0,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": 0.758,
+        "latency_p95_ms": 6.5916
+      },
+      "test-appearance/none": {
+        "n": 6,
+        "successes": 6,
+        "task_success_rate": 1.0,
+        "generalization_rate": 1.0,
+        "collision_rate": 0.0,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": 0.7596,
+        "latency_p95_ms": 1.07075
+      },
+      "test-camera/none": {
+        "n": 6,
+        "successes": 4,
+        "task_success_rate": 0.6666666666666666,
+        "generalization_rate": 0.6666666666666666,
+        "collision_rate": 0.0,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": 0.7433,
+        "latency_p95_ms": 0.94515
+      },
+      "test-dynamics/none": {
+        "n": 6,
+        "successes": 0,
+        "task_success_rate": 0.0,
+        "generalization_rate": 0.0,
+        "collision_rate": 0.0,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": 0.8208,
+        "latency_p95_ms": 1.1523
+      },
+      "test-position/relocate": {
+        "n": 6,
+        "successes": 0,
+        "task_success_rate": 0.0,
+        "generalization_rate": null,
+        "collision_rate": 0.0,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": 0.79515,
+        "latency_p95_ms": 1.6253
+      },
+      "test-position/grasp-slip": {
+        "n": 6,
+        "successes": 0,
+        "task_success_rate": 0.0,
+        "generalization_rate": null,
+        "collision_rate": 0.0,
+        "recovery_count": 0,
+        "recovery_successes": 0,
+        "recovery_rate": null,
+        "latency_p50_ms": 1.08115,
+        "latency_p95_ms": 1.26675
+      }
+    }
+  }
+}

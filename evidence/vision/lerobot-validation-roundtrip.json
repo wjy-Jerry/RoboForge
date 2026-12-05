@@ -1,0 +1,17 @@
+{
+  "lerobot_version": "0.4.4",
+  "format": "v3.0",
+  "episodes": 3,
+  "split": "validation",
+  "dataset_frames": 156,
+  "roundtrip_frames": 6,
+  "nominal_fps": 10,
+  "source_dt_s": 0.096,
+  "image_encoding": "Parquet image feature",
+  "camera_depth": "float32 metres",
+  "seeds": [
+    33000,
+    33001,
+    33002
+  ]
+}

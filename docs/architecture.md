@@ -1,5 +1,37 @@
 # System architecture
 
+## v0.2 visual policy boundaries
+
+```mermaid
+flowchart LR
+    S[Existing MuJoCo Panda] --> O[Synchronized RGB depth and proprioception]
+    E[Privileged expert IK] --> A[Aligned expert joint and gripper commands]
+    O --> D[Versioned complete episodes and scene profiles]
+    A --> D
+    D --> T[PyTorch training with train and validation episodes only]
+    O --> P[Direct CNN or lightweight action chunk predictor]
+    I[Task lane and previous robot command] --> P
+    O --> W[Calibrated RGB-D and learned waypoint sequence]
+    I --> W
+    T -. checkpoints .-> P
+    T -. checkpoints .-> W
+    W --> Q[External waypoint timing]
+    P --> C[Existing constrained joint servo]
+    Q --> C
+    C --> S
+    S --> V[Post-rollout success verifier using simulator truth]
+    V --> B[Raw held-out benchmark and offline console]
+```
+
+The direct CNN receives images, 18 proprioceptive values, its previous servo
+command and a two-way task code. The auxiliary expert-stage target appears
+only in the training loss. Models emit one target or four targets, with the
+chunk policy consuming the first two before observing again. The waypoint
+baseline uses calibrated geometry and emits eight targets for an external
+schedule. See the [input and evaluation audit](vision-learning.md).
+
+## v0.1 runtime
+
 ```mermaid
 flowchart LR
     U[Language instruction] --> P[Rule parser or local Qwen]

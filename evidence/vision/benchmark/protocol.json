@@ -1,0 +1,271 @@
+{
+  "cases": [
+    {
+      "profile": "test-position",
+      "seed": 51000,
+      "task": 0,
+      "fault": "none"
+    },
+    {
+      "profile": "test-position",
+      "seed": 51001,
+      "task": 1,
+      "fault": "none"
+    },
+    {
+      "profile": "test-position",
+      "seed": 51002,
+      "task": 0,
+      "fault": "none"
+    },
+    {
+      "profile": "test-position",
+      "seed": 51003,
+      "task": 1,
+      "fault": "none"
+    },
+    {
+      "profile": "test-position",
+      "seed": 51004,
+      "task": 0,
+      "fault": "none"
+    },
+    {
+      "profile": "test-position",
+      "seed": 51005,
+      "task": 1,
+      "fault": "none"
+    },
+    {
+      "profile": "test-appearance",
+      "seed": 52000,
+      "task": 0,
+      "fault": "none"
+    },
+    {
+      "profile": "test-appearance",
+      "seed": 52001,
+      "task": 1,
+      "fault": "none"
+    },
+    {
+      "profile": "test-appearance",
+      "seed": 52002,
+      "task": 0,
+      "fault": "none"
+    },
+    {
+      "profile": "test-appearance",
+      "seed": 52003,
+      "task": 1,
+      "fault": "none"
+    },
+    {
+      "profile": "test-appearance",
+      "seed": 52004,
+      "task": 0,
+      "fault": "none"
+    },
+    {
+      "profile": "test-appearance",
+      "seed": 52005,
+      "task": 1,
+      "fault": "none"
+    },
+    {
+      "profile": "test-camera",
+      "seed": 53000,
+      "task": 0,
+      "fault": "none"
+    },
+    {
+      "profile": "test-camera",
+      "seed": 53001,
+      "task": 1,
+      "fault": "none"
+    },
+    {
+      "profile": "test-camera",
+      "seed": 53002,
+      "task": 0,
+      "fault": "none"
+    },
+    {
+      "profile": "test-camera",
+      "seed": 53003,
+      "task": 1,
+      "fault": "none"
+    },
+    {
+      "profile": "test-camera",
+      "seed": 53004,
+      "task": 0,
+      "fault": "none"
+    },
+    {
+      "profile": "test-camera",
+      "seed": 53005,
+      "task": 1,
+      "fault": "none"
+    },
+    {
+      "profile": "test-dynamics",
+      "seed": 54000,
+      "task": 0,
+      "fault": "none"
+    },
+    {
+      "profile": "test-dynamics",
+      "seed": 54001,
+      "task": 1,
+      "fault": "none"
+    },
+    {
+      "profile": "test-dynamics",
+      "seed": 54002,
+      "task": 0,
+      "fault": "none"
+    },
+    {
+      "profile": "test-dynamics",
+      "seed": 54003,
+      "task": 1,
+      "fault": "none"
+    },
+    {
+      "profile": "test-dynamics",
+      "seed": 54004,
+      "task": 0,
+      "fault": "none"
+    },
+    {
+      "profile": "test-dynamics",
+      "seed": 54005,
+      "task": 1,
+      "fault": "none"
+    },
+    {
+      "profile": "test-position",
+      "seed": 55000,
+      "task": 0,
+      "fault": "relocate"
+    },
+    {
+      "profile": "test-position",
+      "seed": 55001,
+      "task": 1,
+      "fault": "relocate"
+    },
+    {
+      "profile": "test-position",
+      "seed": 55002,
+      "task": 0,
+      "fault": "relocate"
+    },
+    {
+      "profile": "test-position",
+      "seed": 55003,
+      "task": 1,
+      "fault": "relocate"
+    },
+    {
+      "profile": "test-position",
+      "seed": 55004,
+      "task": 0,
+      "fault": "relocate"
+    },
+    {
+      "profile": "test-position",
+      "seed": 55005,
+      "task": 1,
+      "fault": "relocate"
+    },
+    {
+      "profile": "test-position",
+      "seed": 56000,
+      "task": 0,
+      "fault": "grasp-slip"
+    },
+    {
+      "profile": "test-position",
+      "seed": 56001,
+      "task": 1,
+      "fault": "grasp-slip"
+    },
+    {
+      "profile": "test-position",
+      "seed": 56002,
+      "task": 0,
+      "fault": "grasp-slip"
+    },
+    {
+      "profile": "test-position",
+      "seed": 56003,
+      "task": 1,
+      "fault": "grasp-slip"
+    },
+    {
+      "profile": "test-position",
+      "seed": 56004,
+      "task": 0,
+      "fault": "grasp-slip"
+    },
+    {
+      "profile": "test-position",
+      "seed": 56005,
+      "task": 1,
+      "fault": "grasp-slip"
+    }
+  ],
+  "variants": [
+    "expert",
+    "state-7",
+    "state-17",
+    "state-27",
+    "rgb-7",
+    "rgb-17",
+    "rgb-27",
+    "rgbd-7",
+    "rgbd-7-recovery",
+    "rgbd-17",
+    "rgbd-17-recovery",
+    "rgbd-27",
+    "rgbd-27-recovery",
+    "chunk-7",
+    "chunk-17",
+    "chunk-27",
+    "rgbd-small",
+    "rgbd-fixed",
+    "waypoint-7"
+  ],
+  "checkpoint_sha256": {
+    "state-7": "1b146bded6361556c4197e62bbef658325d25c5d615ee9b20a08fdbb5f164da6",
+    "state-17": "2657f3d4c47ce492874126f92774c93129e4122b38c7bbc94fc5434b311007e1",
+    "state-27": "73ae6bf10803330d23c625c56aa50c5177388a70dbe9ce2f94b5f31366b74fc8",
+    "rgb-7": "e26189e64bddc64e044b2c8a566022c4d9eae0765cd759f83bc54c65aa3758af",
+    "rgb-17": "cd09dc85e63b2134ffdf9f9df939aeda06bb17e82d2d787222532e9707f9d868",
+    "rgb-27": "5a671570a516474cb3250a45fd01edd6e7d5fe75ec74aa4c2bf694c2228c06c5",
+    "rgbd-7": "38a4681a48ec97d77add5dcddb1af44c316d730298c348d9fd914e3cfe62b709",
+    "rgbd-17": "b8514c5af9fad8c9a37947acac2b2d8842e4b527ac630cbf9f5ab232114182ba",
+    "rgbd-27": "470be5d129bbe8ecd16e101a65ab310d5dae8760f9574cbc5ddf54e22a0f6d13",
+    "chunk-7": "8d2078a761273732c6f4ff130989ac55d8c95b919ecd79a91bd0b656edc4d7d4",
+    "chunk-17": "348e1c557d4a2b8a3cb16ca8666a3f63d47d327fca8938148e36829877e44542",
+    "chunk-27": "bf08c81e94715a5e940eaea533e8eb2744b71c87d6f916973f6b23954a7f214c",
+    "rgbd-small": "b7b4625c8c578e1f777d090eda12082f148e566c85427331ce13857f80079d1a",
+    "rgbd-fixed": "43d1083c439b69a9dc807829db3909cda6f964cf1859824e6972c57eb5800dfd",
+    "waypoint-7": "9ec02b6ada82567da3b70881d5bf742de974e2f2fb87f55122ffc318b1e2126d"
+  },
+  "horizon": 224,
+  "intervention_ticks": {
+    "relocate": 28,
+    "grasp-slip": 86
+  },
+  "seed_family": [
+    7,
+    17,
+    27
+  ],
+  "inference_device": "cpu",
+  "mujoco": "3.3.7",
+  "platform": "Windows-10-10.0.26300-SP0"
+}

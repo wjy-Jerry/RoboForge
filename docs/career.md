@@ -1,5 +1,25 @@
 # 求职交付
 
+## v0.2 视觉学习经历
+
+| 方向 | 中文 | English |
+|---|---|---|
+| Robot Learning | 采集 192 条 MuJoCo Panda RGB-D 示范，以完整轨迹与场景切分；在 RTX 4060 上训练三随机种子的状态、视觉和动作分块 BC。 | Built an episode- and scene-split dataset of 192 MuJoCo Panda RGB-D demonstrations and trained state, vision and action-chunked behavior cloning across three RTX 4060 training seeds. |
+| 具身智能 / 机器人软件 | 实现基于相机标定与监督学习的 RGB-D 航点控制，在留出场景完成 16/36 次。用 684 次配对运行诊断单步、分块、遮挡和动作恢复失败。 | Implemented calibrated RGB-D waypoint imitation, completing 16/36 held-out simulation trials. Diagnosed direct-policy, chunking, occlusion and recovery failures across 684 paired runs. |
+| AI Infra | 发布带轨迹哈希的数据版本、原始动作日志和训练权重，并验证 LeRobot v3 本地导出及 RGB-D 字段往返。 | Released hashed episode data, action logs and reproducible checkpoints, and verified local LeRobot v3 export and RGB-D value round trips. |
+| AI Agent | 审计语言任务运行时的执行约束和真值接口，将视觉策略输入、外部技能调度、故障注入和成功判定独立记录。 | Audited the language-driven robot runtime and documented separate policy observations, external skill timing, scripted disturbances and success verification. |
+
+## v0.2 源码追问
+
+1. **视频帧怎样与动作对齐？** 每四个控制 tick 记一次先于执行的观测，保留当前 proprioception、前一命令与将发送的专家动作。见 [vision_data.py · VisionRecorder](../roboforge/vision_data.py)。
+2. **如何避免专家阶段泄漏？** 直接 CNN 输入不接收阶段；专家阶段是训练期辅助分类标签。航点对照明确保留外部时序。见 [vision_train.py · batch_loss 和 Actor](../roboforge/vision_train.py)。
+3. **分块监督怎样避免跨 episode 取动作？** 以独立的结束索引掩蔽超界目标，预测四步后执行前两步。见 [vision_train.py · batch_loss](../roboforge/vision_train.py)、[vision_eval.py · vision_rollout](../roboforge/vision_eval.py)。
+4. **航点路线用到了哪些真实状态？** 使用相机标定、RGB-D、机器人关节观测与任务号，动作阶段由外部固定时序执行，物体真值留给评测。见 [vision_waypoint.py · estimate_source](../roboforge/vision_waypoint.py)。
+5. **低离线损失为何仍出现 0/36？** 学习控制下的接触与闭合时机改变了后续输入。两个单步 CNN 的闭合指令均仅见于 2/108 次执行，分块虽有 98/108 次闭合，仍没有完成放置。见 [视觉实验报告](vision-learning.md)。
+6. **如何对齐有无恢复试验？** 同一 checkpoint、同一场景和扰动 tick 对照，只切换恢复开关。触发信号来自双指开口和闭合指令。见 [vision_eval.py · evaluate](../roboforge/vision_eval.py)。
+7. **LeRobot 10 Hz 怎么保存原采样率？** 元数据记录名义 10 Hz，按原 tick 保留每一行的精确秒数，验证回读时逐项比较。见 [vision_lerobot.py · export](../roboforge/vision_lerobot.py)。
+8. **如何验证离线测试场景没有进入训练？** 收集和评测分别使用独立种子范围，Archive 直接跳过 test，并通过不存在的测试文件验证这条路径。见 [test_vision.py · test_archive_never_opens_test_episode](../tests/test_vision.py)。
+
 ## 双语简历描述
 
 | 方向 | 中文 | English |

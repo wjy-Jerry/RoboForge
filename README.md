@@ -1,5 +1,23 @@
 # RoboForge
 
+## v0.2.0-rc1 · Vision policy evaluation
+
+The vision candidate adds 192 synchronized RGB-D expert episodes, CUDA-trained
+state and image policy baselines, learned action chunks, calibrated RGB-D waypoint
+imitation, and a fixed 684-rollout benchmark. The three direct CNN policy
+families reached 0/36 per training seed. The RGB-D waypoint model completed
+16/36 using an external skill schedule and camera-derived targets. The released
+recordings show a successful waypoint rollout and an unsuccessful direct CNN run.
+
+[Vision report and Quick Start](docs/vision-learning.md) ·
+[Dataset card](docs/vision-dataset.md) ·
+[Raw benchmark](evidence/vision/benchmark/rollouts.jsonl.gz) ·
+[v0.2.0-rc1 assets](https://github.com/wjy-Jerry/RoboForge/releases/tag/v0.2.0-rc1)
+
+![Learned RGB-D waypoint execution, with actual policy camera, metric depth and joint commands](evidence/vision/demo-success/demo.gif)
+
+## v0.1 runtime and original benchmark
+
 RoboForge runs a simulated Franka Panda from a language instruction through a typed
 sort plan, contact-based manipulation, failure diagnosis and optional retry. It
 records expert episodes and trains a small PyTorch behavior cloning policy that
