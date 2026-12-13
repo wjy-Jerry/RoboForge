@@ -76,9 +76,10 @@ class Archive:
     def selection(self, split: str, group: str, limit: int | None):
         entries = [entry for entry in self.manifest["episodes"] if entry["success"] and entry["split"] == split]
         if split == "train":
-            if group not in ("fixed", "random"):
+            if group not in ("fixed", "random", "all"):
                 raise ValueError(f"Invalid training group {group}")
-            entries = [entry for entry in entries if (entry["profile"] == "train-fixed") == (group == "fixed")]
+            if group != "all":
+                entries = [entry for entry in entries if (entry["profile"] == "train-fixed") == (group == "fixed")]
             if group == "random":
                 # Alternate independently sourced box and cylinder episodes before truncating.
                 profile_bases = {"train-random-box": 31000, "train-random-cylinder": 32000,

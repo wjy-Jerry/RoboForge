@@ -19,6 +19,10 @@ def record(checkpoint: Path, destination: Path, trial: Trial, waypoint: bool = F
 
     torch.set_num_threads(1)
     actor = WaypointActor(checkpoint) if waypoint else Actor(checkpoint)
+    return record_actor(actor, destination, trial)
+
+
+def record_actor(actor, destination: Path, trial: Trial) -> dict:
     if actor.mode == "state":
         raise ValueError("Use a vision or waypoint checkpoint for the camera demo")
     destination.mkdir(parents=True, exist_ok=False)

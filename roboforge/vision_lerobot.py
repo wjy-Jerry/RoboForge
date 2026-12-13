@@ -15,20 +15,25 @@ def _vector(size: int, dtype="float32"):
     return dict(dtype=dtype, shape=(size,), names=None)
 
 
-def export(dataset: Path, destination: Path, split: str, limit: int | None):
+def act_state(proprio, previous, task):
+    return np.concatenate((proprio, previous, [task]), dtype=np.float32)
+
+
+def export(dataset: Path, destination: Path, split: str, limit: int | None, *, act=False, success_only=False):
     from lerobot.datasets.lerobot_dataset import LeRobotDataset
 
     manifest = manifest_at(dataset)
-    episodes = [row for row in manifest["episodes"] if row["split"] == split][:limit]
+    episodes = [row for row in manifest["episodes"]
+                if row["split"] == split and (not success_only or row["success"])][:limit]
     if not episodes:
         raise ValueError("No episodes selected")
-    repo_id = f"roboforge/vision-{split}"
+    repo_id = f"roboforge/{'act' if act else 'vision'}-{split}{'-success' if success_only else ''}"
     height, width = IMAGE_SIZE
     features = {
         "observation.images.learning": dict(dtype="image", shape=(height, width, 3),
                                              names=["height", "width", "channels"]),
         "observation.depth_m": dict(dtype="float32", shape=IMAGE_SIZE, names=["height", "width"]),
-        "observation.state": _vector(18),
+        "observation.state": _vector(27 if act else 18),
         "observation.previous_command": _vector(8),
         "action": _vector(8),
         "source_time_s": _vector(1),
@@ -39,13 +44,15 @@ def export(dataset: Path, destination: Path, split: str, limit: int | None):
     fps = round(1 / (manifest["stride"] * manifest["tick_s"]))
     writer = LeRobotDataset.create(repo_id, fps=fps, root=destination, features=features, use_videos=False)
     for episode in episodes:
-        with np.load(dataset / episode["file"], allow_pickle=False) as arrays:
+        with np.load(dataset / episode["file"], allow_pickle=False) as archive:
+            arrays = {key: archive[key] for key in ("tick", "rgb", "depth_m", "proprio", "previous", "action")}
             for frame, tick in enumerate(arrays["tick"]):
+                proprio, previous = arrays["proprio"][frame], arrays["previous"][frame]
                 writer.add_frame({
                     "observation.images.learning": arrays["rgb"][frame],
                     "observation.depth_m": arrays["depth_m"][frame],
-                    "observation.state": arrays["proprio"][frame],
-                    "observation.previous_command": arrays["previous"][frame],
+                    "observation.state": act_state(proprio, previous, episode["task"]) if act else proprio,
+                    "observation.previous_command": previous,
                     "action": arrays["action"][frame],
                     "source_time_s": np.array([tick * manifest["tick_s"]], dtype=np.float32),
                     "simulation_seed": np.array([episode["seed"]], dtype=np.int64),
@@ -64,8 +71,11 @@ def export(dataset: Path, destination: Path, split: str, limit: int | None):
                 rgb = np.rint(row["observation.images.learning"].numpy().transpose(1, 2, 0) * 255).astype(np.uint8)
                 np.testing.assert_array_equal(rgb, arrays["rgb"][frame])
                 for feature, name in (("observation.depth_m", "depth_m"), ("action", "action"),
-                                      ("observation.state", "proprio"), ("observation.previous_command", "previous")):
+                                      ("observation.previous_command", "previous")):
                     np.testing.assert_array_equal(np.asarray(row[feature]), arrays[name][frame])
+                proprio = arrays["proprio"][frame]
+                state = act_state(proprio, arrays["previous"][frame], episode["task"]) if act else proprio
+                np.testing.assert_array_equal(np.asarray(row["observation.state"]), state)
                 assert int(row["simulation_seed"].item()) == episode["seed"]
                 assert int(row["episode_success"].item()) == int(episode["success"])
                 assert row["task"] == episode["instruction"]
@@ -74,8 +84,9 @@ def export(dataset: Path, destination: Path, split: str, limit: int | None):
                 checks += 1
         offset += episode["frames"]
     assert len(reader) == offset
-    summary = dict(lerobot_version=version("lerobot"), format=reader.meta.info["codebase_version"],
-                   episodes=len(episodes), split=split, dataset_frames=len(reader), roundtrip_frames=checks,
+    summary = dict(lerobot_version=version("lerobot"), format=reader.meta.info["codebase_version"], repo_id=repo_id,
+                   episodes=len(episodes), split=split, success_only=success_only, dataset_frames=len(reader),
+                   roundtrip_frames=checks,
                    nominal_fps=fps, source_dt_s=manifest["stride"] * manifest["tick_s"],
                    image_encoding="Parquet image feature", camera_depth="float32 metres", seeds=[e["seed"] for e in episodes])
     write_json(destination / "roboforge-export.json", summary)
@@ -87,7 +98,9 @@ if __name__ == "__main__":
     parser.add_argument("output", type=Path)
     parser.add_argument("--split", choices=("train", "validation", "test"), default="validation")
     parser.add_argument("--limit", type=int)
+    parser.add_argument("--act", action="store_true", help="Include previous command and requested lane in policy state")
+    parser.add_argument("--success-only", action="store_true", help="Build statistics from successful episodes only")
     args = parser.parse_args()
     if args.limit is not None and args.limit <= 0:
         parser.error("limit must be positive")
-    export(args.dataset, args.output, args.split, args.limit)
+    export(args.dataset, args.output, args.split, args.limit, act=args.act, success_only=args.success_only)

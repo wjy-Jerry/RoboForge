@@ -72,14 +72,16 @@ def vision_rollout(scene: EvaluationScene, trial: Trial, actor, recovery: bool, 
     retry_at = None
     empty_ticks = 0
     commands = []
+    requires_depth = getattr(actor, "requires_depth", actor.mode != "rgb")
+    execution_steps = getattr(actor, "execution_steps", 2 if actor.mode == "chunk" else 1)
     while scene.steps < attempt_started + HORIZON:
-        rgb, depth, proprio = scene.sensors(depth=actor.mode != "rgb" or capture is not None)
+        rgb, depth, proprio = scene.sensors(depth=requires_depth or capture is not None)
         previous = scene.data.ctrl.astype(np.float32)
         began = perf_counter_ns()
-        plan = actor.vision(rgb, depth if actor.mode != "rgb" else None, proprio, previous, trial.task)
+        plan = actor.vision(rgb, depth if requires_depth else None, proprio, previous, trial.task)
         latencies.append(perf_counter_ns() - began)
         retry_now = False
-        for index, command in enumerate(plan[:2] if actor.mode == "chunk" else plan[:1]):
+        for index, command in enumerate(plan[:execution_steps]):
             commands.append(dict(tick=scene.steps, action=command.tolist(), queue_index=index))
             if capture is not None and index == 0:
                 capture(scene, rgb, depth, proprio, command)

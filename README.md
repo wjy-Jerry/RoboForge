@@ -5,6 +5,10 @@ imitation learning, and reproducible policy evaluation. Development concluded
 with the frozen [v0.2.0-rc1 research candidate](https://github.com/wjy-Jerry/RoboForge/releases/tag/v0.2.0-rc1).
 [v0.1.0](https://github.com/wjy-Jerry/RoboForge/releases/tag/v0.1.0) is the stable release.
 
+The [`experiment/vla-policy-learning` experiment](docs/vla-policy-learning.md) uses the
+released demonstrations to train LeRobot ACT and evaluate it on the existing held-out
+scenes. It also runs the public SmolVLA checkpoint on a fixed LIBERO subset.
+
 ![Learned RGB-D waypoint execution, with actual policy camera, metric depth and joint commands](evidence/vision/demo-success/demo.gif)
 
 This recording uses the learned RGB-D waypoint policy and a fixed external
