@@ -25,4 +25,5 @@ roboforge = ["assets/panda/*", "assets/panda/assets/*"]
 include = ["roboforge*"]
 
 [tool.pytest.ini_options]
+testpaths = ["tests"]
 markers = ["rendering: uses a real MuJoCo OpenGL rendering context"]

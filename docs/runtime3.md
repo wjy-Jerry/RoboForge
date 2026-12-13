@@ -78,6 +78,8 @@ pixi run --locked --manifest-path "$rf_manifest" bash \
 
 Pass `--quick` to the final script to use two ROS task cases while retaining the CPU parity suite and fault checks. The run writes its logs, ONNX file, raw paired results, ROS intervals, faults, MCAP and two RGB camera captures under the selected run directory.
 
+The `roboforge.ros_evaluate` CLI also accepts `--faults-only` for an independent fault run. Each recovery attempt uses a fresh episode ID. The report retains up to three attempts, including any failed recovery, and requires a completed placement before the next fault.
+
 For an interactive launch, enter the same Pixi environment, source `$rf_home/run/install/local_setup.bash`, and run the following in a terminal. From another terminal in the same environment and overlay, use `ros2 service call /prepare roboforge_runtime/srv/Prepare` with a profile such as `test-position`, an integer seed, task 0 or 1, and both faults set to `none`. Immediately send the returned episode via `ros2 action send_goal /run_policy roboforge_runtime/action/RunPolicy` with `timeout_ms: 12000` and `inference_budget_us: 200000`. The automated driver is the deterministic route for repeated preparation and scoring.
 
 ```bash
