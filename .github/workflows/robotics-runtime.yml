@@ -1,0 +1,38 @@
+name: Robotics runtime regression
+on:
+  push:
+    branches: ["feat/robotics-runtime"]
+  pull_request:
+    paths: ["roboforge/**", "robotics_runtime/**", ".github/workflows/robotics-runtime.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  jazzy-cpu:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: prefix-dev/setup-pixi@v0.11.3
+        with:
+          pixi-version: v0.86.0
+          manifest-path: robotics_runtime/environment/pixi.toml
+          locked: true
+      - name: Install headless graphics libraries
+        run: sudo apt-get update && sudo apt-get install -y xvfb libgl1-mesa-dri libegl1
+      - name: Install Python runtime requirements
+        run: |
+          pixi run --locked --manifest-path robotics_runtime/environment/pixi.toml python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.9.1+cpu
+          pixi run --locked --manifest-path robotics_runtime/environment/pixi.toml python -m pip install -r robotics_runtime/environment/requirements.txt
+      - name: Build and run real Panda and fault regressions
+        run: pixi run --locked --manifest-path robotics_runtime/environment/pixi.toml bash robotics_runtime/scripts/regression.sh "$RUNNER_TEMP/roboforge" --quick
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: jazzy-cpu-evidence
+          path: |
+            ${{ runner.temp }}/roboforge/paired
+            ${{ runner.temp }}/roboforge/ros
+            ${{ runner.temp }}/roboforge/log/latest_build

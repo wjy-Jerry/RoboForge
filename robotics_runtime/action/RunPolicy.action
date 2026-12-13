@@ -1,0 +1,12 @@
+uint64 episode
+uint8 task
+uint32 timeout_ms
+uint32 inference_budget_us
+---
+string reason
+uint32 ticks
+uint64 inference_ns
+uint32 constrained_targets
+---
+uint32 tick
+uint8 stage

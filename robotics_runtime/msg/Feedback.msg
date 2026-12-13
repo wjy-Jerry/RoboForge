@@ -1,0 +1,10 @@
+std_msgs/Header header
+uint64 monotonic_ns
+uint64 episode
+uint32 tick
+uint8 task
+float64[9] position
+float64[8] lower
+float64[8] upper
+bool stopped
+string stop_reason

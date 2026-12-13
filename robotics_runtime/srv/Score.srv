@@ -1,0 +1,14 @@
+uint64 episode
+---
+bool ready
+bool placed
+uint32 ticks
+uint32 collision_ticks
+string stop_reason
+uint32 stale_commands
+uint32 invalid_commands
+uint32 dropped_commands
+uint32 missing_periods
+bool actuator_hold
+uint64[] control_intervals_ns
+float64[3] final_xyz

@@ -1,0 +1,9 @@
+string profile
+uint32 seed
+uint8 task
+string scene_fault
+string transport_fault
+---
+bool ready
+uint64 episode
+string detail

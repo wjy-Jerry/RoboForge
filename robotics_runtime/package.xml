@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>roboforge_runtime</name>
+  <version>0.1.0</version>
+  <description>RoboForge RGB-D waypoint policy runtime for simulation</description>
+  <maintainer email="wjy-Jerry@users.noreply.github.com">RoboForge contributors</maintainer>
+  <license>Apache-2.0</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <buildtool_depend>rosidl_default_generators</buildtool_depend>
+  <depend>rclcpp</depend>
+  <depend>rclcpp_action</depend>
+  <depend>sensor_msgs</depend>
+  <depend>geometry_msgs</depend>
+  <depend>std_msgs</depend>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>tf2_ros_py</exec_depend>
+  <exec_depend>rosidl_default_runtime</exec_depend>
+  <test_depend>gtest</test_depend>
+  <member_of_group>rosidl_interface_packages</member_of_group>
+  <export><build_type>ament_cmake</build_type></export>
+</package>
