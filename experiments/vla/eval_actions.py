@@ -22,7 +22,8 @@ if __name__ == "__main__":
     actor = ACTActor(args.checkpoint, "cuda")
     dataset = LeRobotDataset("roboforge/act-validation", root=args.validation_dataset, download_videos=False)
     errors, gripper = [], []
-    for row in dataset:
+    for index in range(len(dataset)):
+        row = dataset[index]
         image = np.rint(row["observation.images.learning"].numpy().transpose(1, 2, 0) * 255).astype(np.uint8)
         state = row["observation.state"].numpy()
         predicted = actor.predict_action_chunk(image, state[:18], state[18:26], TASKS.index(row["task"]))[0]

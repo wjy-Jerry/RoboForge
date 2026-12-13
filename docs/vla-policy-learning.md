@@ -67,6 +67,8 @@ ROS2 进程可用同步后的 `sensor_msgs/Image` 与 `sensor_msgs/JointState` �
 
 下载 Hugging Face `lerobot/smolvla_libero` revision `1611e7bf8e0769ca05e39c7604fdee32a96dd82d` 的权重、配置和 processor 文件。使用官方 `lerobot_eval` 流程，固定 `libero_spatial` 任务 `0,1`，每个任务 2 个 episode，一次一个环境，评测 seed 1000。两视角以模型 processor 的名称映射接入，使用相对末端控制。模型的 8D 本体状态、7D 末端动作、输入相机及标定与 RoboForge 的 Panda 协议不同，此 checkpoint 的成绩归入 LIBERO 子集。[SmolVLA checkpoint](https://huggingface.co/lerobot/smolvla_libero/tree/1611e7bf8e0769ca05e39c7604fdee32a96dd82d) · [LeRobot 0.4.4 LIBERO 评测入口](https://github.com/huggingface/lerobot/blob/v0.4.4/src/lerobot/scripts/lerobot_eval.py)
 
+将模型文件和 `HF_HOME` 放在 WSL 的 Linux 文件系统。此工作使用 `hf-libero==0.1.6`、`robosuite==1.4.0`、GLX/Xvfb 软件显示和 CUDA 策略推理。缓存对应的 VLM revision 为 `4cde9d208e19519c36917aa170fffc7e381aa0ad`，`lerobot/libero-assets` revision 为 `0b3ea86be5fe169d0fd036ae63d1070ec09e90f6`。在 WSL 中显式选择 `glx`，避免 robosuite 1.4.0 将默认渲染模式切换到 EGL。 [robosuite 渲染入口](https://github.com/ARISE-Initiative/robosuite/blob/v1.4.0/robosuite/utils/binding_utils.py)
+
 ```bash
 bash experiments/vla/eval_libero.sh inputs/smolvla_libero runs/vla/evaluation/smolvla-libero-fixed 2
 ```

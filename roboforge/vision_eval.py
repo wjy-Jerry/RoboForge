@@ -83,8 +83,11 @@ def vision_rollout(scene: EvaluationScene, trial: Trial, actor, recovery: bool, 
         retry_now = False
         for index, command in enumerate(plan[:execution_steps]):
             commands.append(dict(tick=scene.steps, action=command.tolist(), queue_index=index))
-            if capture is not None and index == 0:
-                capture(scene, rgb, depth, proprio, command)
+            if capture is not None:
+                if index == 0:
+                    capture(scene, rgb, depth, proprio, command)
+                else:
+                    capture(scene, *scene.sensors(), command)
             for _ in range(STRIDE):
                 scene.step(command, color)
                 if scene.last_collision:

@@ -6,9 +6,10 @@
 
 - 在 MuJoCo Franka Panda 上构建可复现的模仿学习实验，审计 192 个同步 RGB-D 专家 episode 和 684 条历史 rollout，保留失败样本，按 episode 与场景 seed 隔离训练、验证和在线留出集。
 - 将图像、机器人本体状态、上一次控制指令及任务条件映射到 LeRobot Dataset v3，与原时间基准一起保存。复用 RoboForge 仿真控制器和标准 ACT 策略接口，输出 7 个关节目标及 1 个夹爪指令。
-- 在固定场景上比较 scripted expert、特权状态 MLP BC、RGB-D waypoint BC 与 ACT，跟踪重规划频率、失败类型、推理延迟和 GPU 显存，区分仿真受控对照与公开 LIBERO 子集。
+- 在 RTX 4060 Laptop 上完成 3 个种子各 1,000 步 ACT 训练。在 36 个固定场景上执行 396 条 rollout，分析重规划周期、接触失败与推理成本，记录 ACT 在该预算下低于现有基线的结果。
+- 通过 LeRobot 官方评测器复现公开 SmolVLA 在 LIBERO Spatial 两个固定任务上的 4/4 成功，保留 checkpoint revision、任务 ID、视频及 WSL 渲染排障记录。
 
-可在投递时引用最终实验报告中的具体结果、样本数和设备。项目中的 waypoint 使用外部技能时序，State MLP 使用特权状态。用这些条件解释指标差异。
+项目中的 waypoint 使用外部技能时序，State MLP 使用特权状态。面试时可结合实验报告里的观测和执行先验解释指标差异。
 
 ## 50 道面试题
 

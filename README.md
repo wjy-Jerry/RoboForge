@@ -8,6 +8,7 @@ with the frozen [v0.2.0-rc1 research candidate](https://github.com/wjy-Jerry/Rob
 The [`experiment/vla-policy-learning` experiment](docs/vla-policy-learning.md) uses the
 released demonstrations to train LeRobot ACT and evaluate it on the existing held-out
 scenes. It also runs the public SmolVLA checkpoint on a fixed LIBERO subset.
+See the [measured results](docs/vla-results.md) and [dataset card](docs/vla-dataset.md).
 
 ![Learned RGB-D waypoint execution, with actual policy camera, metric depth and joint commands](evidence/vision/demo-success/demo.gif)
 
