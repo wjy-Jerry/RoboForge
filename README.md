@@ -7,6 +7,8 @@ with the frozen [v0.2.0-rc1 research candidate](https://github.com/wjy-Jerry/Rob
 
 This branch adds the [Robotics AI Runtime 3.0](docs/runtime3.md), with a Jazzy Action node, C++ ONNX policy, and Panda simulation tests. See the [résumé and interview notes](docs/runtime3-career.md) for the measured project scope.
 
+The [control latency experiment](docs/runtime-latency.md) profiles the full ROS path and tests asynchronous RGB-D on the frozen holdout protocol.
+
 ![Learned RGB-D waypoint execution, with actual policy camera, metric depth and joint commands](evidence/vision/demo-success/demo.gif)
 
 This recording uses the learned RGB-D waypoint policy and a fixed external

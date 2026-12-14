@@ -266,6 +266,9 @@ def evaluate(model, protocol, output, quick=False, bag=False, faults_only=False,
                 if fault == "node_exit":
                     driver.wait(lambda: not driver.action.server_is_ready(), 40,
                                 "DDS still advertises the killed action server")
+                    if trace_dir is not None:
+                        original_trace = trace_dir / "policy.csv"
+                        original_trace.rename(trace_dir / "policy-before-restart.csv")
                     policy = start(stack, command, output / "policy-restarted.log", env)
                     if not driver.action.wait_for_server(timeout_sec=15):
                         raise RuntimeError("policy restart did not come online")

@@ -1,0 +1,71 @@
+{
+  "controller_commit": "f516bbce61ac5a3dd2177995ed3d4741d5bd6961",
+  "local_date": "2026-12-14",
+  "protocol_cases": 36,
+  "rmw": "rmw_fastrtps_cpp",
+  "recording": "mcap",
+  "results": {
+    "holdout-inline": {
+      "successes": 17,
+      "absolute_jitter": {
+        "p50_ms": 0.112649,
+        "p95_ms": 23.729921999999995,
+        "p99_ms": 24.02543622
+      },
+      "period": {
+        "p50_ms": 24.0341105,
+        "p95_ms": 47.729922,
+        "p99_ms": 48.025436219999996
+      },
+      "deadline_miss_rate": 0.16304896516910652,
+      "scheduled_slots": 7924,
+      "missed_slots": 1292,
+      "watchdogs": 2,
+      "processes": {
+        "sim": {
+          "mean_cpu_percent": 34.098128622154725,
+          "max_end_rss_bytes": 1077399552
+        },
+        "policy": {
+          "mean_cpu_percent": 3.3889664633185728,
+          "max_end_rss_bytes": 66519040
+        },
+        "recorder": {
+          "mean_cpu_percent": 2.6948933128659687,
+          "max_end_rss_bytes": 84762624
+        }
+      }
+    },
+    "holdout-worker": {
+      "successes": 14,
+      "absolute_jitter": {
+        "p50_ms": 0.112854,
+        "p95_ms": 1.6202644999999998,
+        "p99_ms": 1.8501810600000002
+      },
+      "period": {
+        "p50_ms": 23.989167,
+        "p95_ms": 25.309545999999997,
+        "p99_ms": 25.84492466
+      },
+      "deadline_miss_rate": 0.06193288203946421,
+      "scheduled_slots": 6943,
+      "missed_slots": 430,
+      "watchdogs": 4,
+      "processes": {
+        "sim": {
+          "mean_cpu_percent": 37.5595355547035,
+          "max_end_rss_bytes": 1129480192
+        },
+        "policy": {
+          "mean_cpu_percent": 3.337947372011573,
+          "max_end_rss_bytes": 67874816
+        },
+        "recorder": {
+          "mean_cpu_percent": 2.799149803295325,
+          "max_end_rss_bytes": 84811776
+        }
+      }
+    }
+  }
+}

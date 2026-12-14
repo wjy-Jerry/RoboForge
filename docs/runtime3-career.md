@@ -1,5 +1,12 @@
 # RoboForge 3.0 简历与源码面试
 
+## 追加项目经历 · 控制周期性能实验
+
+- **中文** · 为 ROS 2 Jazzy / MuJoCo Panda 建立跨进程单调时钟追踪，定位 RGB-D 渲染阻塞控制回调。用独立渲染线程和带时戳的 MuJoCo 状态快照，将同机 36 例对照的控制绝对抖动 P95 从 23.73 ms 降至 1.62 ms，Deadline Miss Rate 从 16.30% 降至 6.19%。保留原有安全阈值，复验八项故障，并追踪与 WSL2 墙钟回拨重合的 watchdog。
+- **English** · Instrumented a ROS 2 Jazzy / MuJoCo Panda simulation with cross-process monotonic traces and isolated blocking RGB-D rendering using timestamped state snapshots. Reduced control-period P95 absolute jitter from 23.73 to 1.62 ms and scheduled deadline misses from 16.30% to 6.19% in a paired 36-case WSL2 evaluation. Revalidated eight fault scenarios and documented watchdog stops that coincided with wall-clock rollbacks.
+
+面试时可补充结果边界。优化组完成 14/36，内联基线为 17/36。两组均在 WSL2 软时限仿真中验证，保留了实测负面案例。 [完整方法与结果](runtime-latency.md)
+
 ## 中文简历
 
 **机器人软件 / 具身智能工程**

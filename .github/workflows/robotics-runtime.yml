@@ -27,7 +27,9 @@ jobs:
           pixi run --locked --manifest-path robotics_runtime/environment/pixi.toml python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.9.1+cpu
           pixi run --locked --manifest-path robotics_runtime/environment/pixi.toml python -m pip install -r robotics_runtime/environment/requirements.txt
       - name: Build and run real Panda and fault regressions
-        run: pixi run --locked --manifest-path robotics_runtime/environment/pixi.toml bash robotics_runtime/scripts/regression.sh "$RUNNER_TEMP/roboforge" --quick
+        run: pixi run --locked --manifest-path robotics_runtime/environment/pixi.toml bash robotics_runtime/scripts/regression.sh "$RUNNER_TEMP/roboforge" --quick --trace-dir "$RUNNER_TEMP/roboforge/ros/trace"
+      - name: Analyze the real control trace
+        run: pixi run --locked --manifest-path robotics_runtime/environment/pixi.toml python -m roboforge.analyze_latency "$RUNNER_TEMP/roboforge/ros"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
