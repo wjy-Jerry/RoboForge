@@ -36,10 +36,10 @@ SUCCESS = Trial("test-position", 51000, 0, "none")
 RELOCATION = Trial("test-position", 55000, 0, "relocate")
 
 
-def start(stack, command, log):
+def start(stack, command, log, env=None):
     with log.open("w", encoding="utf-8") as stream:
         process = subprocess.Popen(command, stdout=stream, stderr=subprocess.STDOUT,
-                                   stdin=subprocess.DEVNULL, start_new_session=True)
+                                   stdin=subprocess.DEVNULL, start_new_session=True, env=env)
 
     def stop():
         if process.poll() is None:
@@ -96,12 +96,14 @@ class Driver(Node):
             rclpy.spin_once(self, timeout_sec=.03)
         raise TimeoutError("Simulator did not latch a stop")
 
-    def run_trial(self, trial, bridge, policy, fault="none", video=None, fault_at=12):
+    def run_trial(self, trial, bridge, policy, fault="none", video=None, fault_at=12, recorder=None):
         transport = fault if fault in {"communications", "sensor_loss"} else "none"
         request = Prepare.Request(profile=trial.profile, seed=trial.seed, task=trial.task,
                                   scene_fault=trial.fault, transport_fault=transport)
         begin = monotonic()
         watched = {name: psutil.Process(proc.pid) for name, proc in (("sim", bridge), ("policy", policy))}
+        if recorder is not None:
+            watched["recorder"] = psutil.Process(recorder.pid)
         initial_cpu = {name: sum(proc.cpu_times()[:2]) for name, proc in watched.items()}
         rss = {name: proc.memory_info().rss for name, proc in watched.items()}
         prepared = self.result(self.prepare.call_async(request))
@@ -191,27 +193,35 @@ def summarize(rows):
                                                                      for row in rows])),
                                       max_end_rss_bytes=max(row["performance"][name]["rss_bytes_end"]
                                                             for row in rows))
-                           for name in ("sim", "policy")})
+                           for name in rows[0]["performance"]})
 
 
-def evaluate(model, protocol, output, quick=False, bag=False, faults_only=False):
+def evaluate(model, protocol, output, quick=False, bag=False, faults_only=False,
+             trials_only=False, trace_dir=None, camera="worker"):
     cases = [SUCCESS, RELOCATION] if quick else [
         Trial(**case) for case in json.loads(protocol.read_text(encoding="utf-8"))["cases"]]
     if faults_only:
         cases = []
     output.mkdir(parents=True, exist_ok=False)
+    env = dict(os.environ, ROBOFORGE_CAMERA=camera)
+    if trace_dir is not None:
+        trace_dir.mkdir(parents=True, exist_ok=False)
+        env["ROBOFORGE_TRACE"] = str(trace_dir.resolve())
     rclpy.init()
     driver = Driver()
     try:
         with ExitStack() as stack, (output / "rollouts.jsonl").open("w", encoding="utf-8") as raw:
-            bridge = start(stack, [sys.executable, "-m", "roboforge.ros_sim"], output / "sim.log")
+            if trace_dir is not None:
+                start(stack, [sys.executable, "-m", "roboforge.runtime_trace"], output / "host.log", env)
+            bridge = start(stack, [sys.executable, "-m", "roboforge.ros_sim"], output / "sim.log", env)
             package = Path(get_package_prefix("roboforge_runtime"))
             node = package / "lib/roboforge_runtime/policy_node"
             command = [node, "--ros-args", "-p", f"model:={model.resolve()}"]
-            policy = start(stack, command, output / "policy.log")
+            policy = start(stack, command, output / "policy.log", env)
             services_ready = all(client.wait_for_service(timeout_sec=15) for client in (driver.prepare, driver.score))
             if not services_ready or not driver.action.wait_for_server(timeout_sec=15):
                 raise RuntimeError("ROS services or action unavailable; inspect node logs")
+            recorder = None
             if bag:
                 recorder = start(stack, ["ros2", "bag", "record", "-s", "mcap", "-o",
                                          str(output / "trajectory"), "--topics", *TOPICS], output / "bag.log")
@@ -222,7 +232,7 @@ def evaluate(model, protocol, output, quick=False, bag=False, faults_only=False)
             rows = []
             for trial in cases:
                 video = output / f"panda-{trial.seed}.gif" if trial in (SUCCESS, RELOCATION) else None
-                row = driver.run_trial(trial, bridge, policy, video=video)
+                row = driver.run_trial(trial, bridge, policy, video=video, recorder=recorder)
                 rows.append(row)
                 raw.write(json.dumps(row, allow_nan=False) + "\n")
                 raw.flush()
@@ -237,7 +247,7 @@ def evaluate(model, protocol, output, quick=False, bag=False, faults_only=False)
                 "invalid_joint_command": "invalid_command",
             }
             evidence = {}
-            for fault, stop in faults.items():
+            for fault, stop in (() if trials_only else faults.items()):
                 row = driver.run_trial(SUCCESS, bridge, policy, fault=fault)
                 evidence[fault] = dict(fault=row)
                 write_json(output / "faults.json", evidence)
@@ -256,7 +266,7 @@ def evaluate(model, protocol, output, quick=False, bag=False, faults_only=False)
                 if fault == "node_exit":
                     driver.wait(lambda: not driver.action.server_is_ready(), 40,
                                 "DDS still advertises the killed action server")
-                    policy = start(stack, command, output / "policy-restarted.log")
+                    policy = start(stack, command, output / "policy-restarted.log", env)
                     if not driver.action.wait_for_server(timeout_sec=15):
                         raise RuntimeError("policy restart did not come online")
                 if fault != "stale_command":
@@ -273,7 +283,7 @@ def evaluate(model, protocol, output, quick=False, bag=False, faults_only=False)
                 print(f"fault {fault}: {stop} verified", flush=True)
             if bag and recorder.poll() is not None:
                 raise RuntimeError("rosbag2 exited before evaluation finished")
-            if rows:
+            if quick and rows:
                 assert any(row["success"] for row in rows)
                 assert any(not row["success"] for row in rows)
     finally:
@@ -289,4 +299,10 @@ if __name__ == "__main__":
     parser.add_argument("--quick", action="store_true")
     parser.add_argument("--bag", action="store_true")
     parser.add_argument("--faults-only", action="store_true")
-    evaluate(**vars(parser.parse_args()))
+    parser.add_argument("--trials-only", action="store_true")
+    parser.add_argument("--trace-dir", type=Path)
+    parser.add_argument("--camera", choices=("inline", "worker"), default="worker")
+    args = parser.parse_args()
+    if args.faults_only and args.trials_only:
+        parser.error("--faults-only and --trials-only are mutually exclusive")
+    evaluate(**vars(args))

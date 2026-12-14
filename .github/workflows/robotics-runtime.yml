@@ -1,7 +1,7 @@
 name: Robotics runtime regression
 on:
   push:
-    branches: ["feat/robotics-runtime"]
+    branches: ["feat/robotics-runtime", "experiment/runtime-latency"]
   pull_request:
     paths: ["roboforge/**", "robotics_runtime/**", ".github/workflows/robotics-runtime.yml"]
   workflow_dispatch:

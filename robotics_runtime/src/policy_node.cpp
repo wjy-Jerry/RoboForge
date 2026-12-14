@@ -1,4 +1,5 @@
 #include "roboforge_runtime/policy.hpp"
+#include "roboforge_runtime/runtime_trace.hpp"
 
 #include <algorithm>
 #include <chrono>
@@ -79,12 +80,16 @@ public:
   Node() : rclcpp::Node("policy_runtime"), policy_(declare_parameter<std::string>("model", "")) {
     commands_ = create_publisher<ServoCommand>("servo_command", 10);
     frames_ = create_subscription<Frame>("rgbd", rclcpp::QoS(1).transient_local(),
-      [this](Frame::ConstSharedPtr frame) {
+      [this](Frame::ConstSharedPtr frame, const rclcpp::MessageInfo & info) {
+        trace_.event("frame_rx", frame->episode, frame->tick, frame->monotonic_ns,
+                     info.get_rmw_message_info().received_timestamp);
         frame_ = std::move(frame);
         frame_received_ = Steady::now();
       });
     feedback_ = create_subscription<Feedback>("control_feedback", rclcpp::QoS(1).transient_local(),
-      [this](Feedback::ConstSharedPtr feedback) {
+      [this](Feedback::ConstSharedPtr feedback, const rclcpp::MessageInfo & info) {
+        trace_.event("feedback_rx", feedback->episode, feedback->tick, feedback->monotonic_ns,
+                     info.get_rmw_message_info().received_timestamp);
         state_ = std::move(feedback);
         state_received_ = Steady::now();
         advance();
@@ -109,7 +114,13 @@ public:
         plan_.reset();
         last_sent_.reset();
       });
-    timer_ = create_wall_timer(2ms, [this] { advance(); });
+    timer_ = create_wall_timer(2ms, [this](const rclcpp::TimerInfo & info) {
+      if (goal_) {
+        trace_.event("timer", goal_->get_goal()->episode, result_->ticks,
+                     info.expected_call_time.nanoseconds(), info.actual_call_time.nanoseconds());
+      }
+      advance();
+    });
   }
 
   void stop() {
@@ -127,7 +138,12 @@ private:
     hold.tick = result_->ticks;
     hold.hold = true;
     hold.reason = reason;
+    trace_.event("stop_" + reason, hold.episode, hold.tick,
+                 state_ && state_->episode == hold.episode ? state_->monotonic_ns : 0,
+                 frame_ && frame_->episode == hold.episode ? frame_->monotonic_ns : 0);
     commands_->publish(hold);
+    trace_.event("hold_sent", hold.episode, hold.tick, hold.monotonic_ns);
+    trace_.flush();
     result_->reason = std::move(reason);
     if (goal_->is_canceling()) {
       goal_->canceled(result_);
@@ -222,6 +238,7 @@ private:
     }
     if (inferred) {
       result_->inference_ns = inferred->ns;
+      trace_.event("inferred", request->episode, state_->tick, inferred->ns);
       if (!inferred->failure.empty()) {
         finish(inferred->failure);
         return;
@@ -236,6 +253,7 @@ private:
           return;
         }
         inference_started_ = time;
+        trace_.event("infer_start", request->episode, state_->tick);
         worker_ = std::async(std::launch::async, [this, frame=frame_, state=state_, task=request->task] {
           return infer(policy_, *frame, *state, task);
         });
@@ -256,13 +274,16 @@ private:
     if (!first_for_tick && time - last_sent_at_ < 32ms) {
       return;
     }
+    trace_.event("command_generate", state_->episode, state_->tick, stage);
     ServoCommand command;
     command.header.stamp = now();
     command.monotonic_ns = monotonic_ns();
     command.episode = state_->episode;
     command.tick = state_->tick;
     command.position = (*plan_)[stage];
+    trace_.event("command_pub_begin", command.episode, command.tick, command.monotonic_ns);
     commands_->publish(command);
+    trace_.event("command_pub_end", command.episode, command.tick, command.monotonic_ns);
     last_sent_ = state_->tick;
     last_sent_at_ = time;
     if (first_for_tick && remaining == 0) {
@@ -274,6 +295,7 @@ private:
   }
 
   rf::Policy policy_;
+  rf::Trace trace_;
   rclcpp::Publisher<ServoCommand>::SharedPtr commands_;
   rclcpp::Subscription<Frame>::SharedPtr frames_;
   rclcpp::Subscription<Feedback>::SharedPtr feedback_;

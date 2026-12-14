@@ -1,7 +1,8 @@
 """ROS 2 bridge for the frozen RoboForge Panda simulation and evaluator."""
 import math
+import os
 import secrets
-from time import monotonic_ns
+from time import monotonic_ns, time_ns
 
 import mujoco
 import numpy as np
@@ -18,6 +19,8 @@ from roboforge_runtime.msg import Feedback, Frame, ServoCommand
 from roboforge_runtime.srv import Prepare, Score
 
 from .runtime import DURATIONS
+from .runtime_camera import CameraWorker, Capture
+from .runtime_trace import Trace
 from .sim import COLORS
 from .vision_eval import FAULT_TICKS, EvaluationScene, Trial
 from .vision_scene import IMAGE_SIZE, PROFILES, STRIDE
@@ -36,6 +39,15 @@ WORLD = "world"
 class PandaBridge(Node):
     def __init__(self):
         super().__init__("panda_sim")
+        self.trace = Trace("sim")
+        camera_mode = os.environ.get("ROBOFORGE_CAMERA", "worker")
+        if camera_mode not in ("inline", "worker"):
+            raise ValueError(f"unknown camera mode {camera_mode}")
+        self.camera = None
+        if camera_mode == "worker":
+            self.camera_guard = self.create_guard_condition(self.camera_ready)
+            self.camera = CameraWorker(self.camera_guard.trigger)
+        self.warm_geometries = set()
         snapshot = QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL)
         self.frames = self.create_publisher(Frame, "rgbd", snapshot)
         self.feedback = self.create_publisher(Feedback, "control_feedback", snapshot)
@@ -61,12 +73,17 @@ class PandaBridge(Node):
             response.detail = "invalid_trial"
             return response
         trial = Trial(request.profile, request.seed, request.task, request.scene_fault)
+        if self.camera is not None:
+            # A terminal episode can leave one render in flight. Its model must be
+            # read-only until the worker returns, including across scene resets.
+            self.camera.take(wait=True)
         geometry = PROFILES[trial.profile].geometry
         if geometry not in self.scenes:
             self.scenes[geometry] = EvaluationScene(geometry)
         self.scene = self.scenes[geometry]
         self.config = self.scene.prepare(trial)
         self.episode = secrets.randbits(63) or 1
+        self.trace.event("prepare", self.episode, 0)
         self.transport_fault = request.transport_fault
         self.pending = None
         self.stop_reason = ""
@@ -76,10 +93,18 @@ class PandaBridge(Node):
         self.intervals = []
         self.stale_commands = self.invalid_commands = self.dropped_commands = self.missing_periods = 0
         self.hold_position = None
-        response.ready = True
-        self.publish_frame()
+        if self.camera is not None and geometry not in self.warm_geometries:
+            warmup = Capture(0, 0, monotonic_ns(), self.get_clock().now().to_msg())
+            self.camera.submit(self.scene, warmup)
+            self.camera.take(wait=True)
+            self.warm_geometries.add(geometry)
+        self.publish_frame(wait=True)
+        if self.stop_reason:
+            response.detail = self.stop_reason
+            return response
         self.publish_state(self.get_clock().now().to_msg())
         self.armed_at = monotonic_ns()
+        response.ready = True
         response.episode = self.episode
         return response
 
@@ -100,21 +125,30 @@ class PandaBridge(Node):
         response.actuator_hold = bool(np.array_equal(s.data.ctrl, self.hold_position))
         response.control_intervals_ns = self.intervals
         response.final_xyz = s.object_xyz(color).tolist()
+        self.trace.flush()
         return response
 
     def current(self, command):
         age = monotonic_ns() - command.monotonic_ns
         return -FUTURE_TOLERANCE_NS <= age <= COMMAND_TTL_NS
 
-    def accept(self, command):
+    def accept(self, command, info):
+        seen = monotonic_ns()
+        self.trace.event("command_rx", command.episode, command.tick,
+                         command.monotonic_ns, command.hold, stamp=seen)
+        if self.trace.writer:
+            self.trace.event("command_rx_clock", command.episode, command.tick,
+                             info["received_timestamp"], time_ns(), stamp=seen)
         s = self.scene
         if s is None or self.stop_reason or command.episode != self.episode:
             return
         if self.transport_fault == "communications" and s.steps >= INJECT_AT:
             self.dropped_commands += 1
+            self.trace.event("command_drop", self.episode, s.steps)
             return
         if not self.current(command) or (not command.hold and command.tick != s.steps):
             self.stale_commands += 1
+            self.trace.event("command_rejected", self.episode, s.steps, command.tick, command.monotonic_ns)
             return
         if command.hold:
             self.stop(command.reason or "hold_requested")
@@ -127,11 +161,13 @@ class PandaBridge(Node):
             return
         if self.pending is None:
             self.pending = command
+            self.trace.event("command_pending", self.episode, s.steps, command.monotonic_ns)
 
     def stop(self, reason):
         self.pending = None
         self.stop_reason = reason
         s = self.scene
+        self.trace.event("stop_" + reason, self.episode, s.steps)
         hold = np.clip(np.r_[s.data.qpos[:7], s.data.ctrl[7]], s.low, s.high)
         s.data.ctrl[:] = hold
         self.hold_position = hold
@@ -142,6 +178,11 @@ class PandaBridge(Node):
         if s is None or self.stop_reason:
             return
         now = monotonic_ns()
+        scheduled = 0
+        if self.trace.writer:
+            scheduled = now + self.timer.time_until_next_call() - 24_000_000
+            called = now - self.timer.time_since_last_call()
+            self.trace.event("timer", self.episode, s.steps, scheduled, called, stamp=now)
         if self.pending is None:
             if self.last_control is None:
                 if now - self.armed_at >= ARM_WINDOW_NS:
@@ -151,17 +192,22 @@ class PandaBridge(Node):
                     self.publish_frame()
             else:
                 self.missing_periods += 1
+                self.trace.event("no_command", self.episode, s.steps)
                 if now - self.last_control >= COMMAND_WATCHDOG_NS:
                     self.stop("command_watchdog")
             return
         command, self.pending = self.pending, None
         if not self.current(command):
             self.stale_commands += 1
+            self.trace.event("pending_expired", self.episode, s.steps, command.monotonic_ns)
             return
         if self.last_control is not None:
             self.intervals.append(now - self.last_control)
         self.last_control = now
+        self.trace.event("step_begin", self.episode, s.steps, command.monotonic_ns,
+                         scheduled, stamp=now)
         s.step(command.position, COLORS[s.trial.task])
+        self.trace.event("step_end", self.episode, s.steps - 1)
         if s.last_collision:
             self.stop("unexpected_contact")
             return
@@ -172,11 +218,14 @@ class PandaBridge(Node):
 
     def publish_state(self, stamp):
         s = self.scene
+        self.trace.event("feedback_begin", self.episode, s.steps)
         self.feedback.publish(Feedback(
             header=Header(stamp=stamp, frame_id=WORLD), monotonic_ns=monotonic_ns(), episode=self.episode, tick=s.steps,
             task=s.trial.task, position=s.data.qpos[:9].tolist(),
             lower=s.low.tolist(), upper=s.high.tolist(), stopped=bool(self.stop_reason),
             stop_reason=self.stop_reason))
+        self.trace.event("feedback_end", self.episode, s.steps)
+        self.trace.event("state_diagnostics_begin", self.episode, s.steps)
         self.joints.publish(JointState(header=Header(stamp=stamp, frame_id="panda_link0"), name=JOINTS,
                                      position=s.data.qpos[:9].tolist(), velocity=s.data.qvel[:9].tolist()))
 
@@ -197,15 +246,45 @@ class PandaBridge(Node):
         w, x, y, z = self.config["camera_quaternion"]
         transforms.append(transform(OPTICAL_FRAME, self.config["camera_position"], (-x, w, z, -y)))
         self.tf.sendTransform(transforms)
+        self.trace.event("state_diagnostics_end", self.episode, s.steps)
 
-    def publish_frame(self):
+    def publish_frame(self, wait=False):
         s = self.scene
         if self.transport_fault == "sensor_loss" and s.steps >= INJECT_AT:
             return
+        if self.camera is not None:
+            capture = Capture(self.episode, s.steps, monotonic_ns(), self.get_clock().now().to_msg())
+            self.trace.event("snapshot_begin", capture.episode, capture.tick)
+            submitted = self.camera.submit(s, capture)
+            self.trace.event("snapshot_end", capture.episode, capture.tick)
+            if not submitted:
+                self.trace.event("camera_busy", capture.episode, capture.tick)
+            if wait:
+                self.camera_ready(wait=True)
+            return
+        self.trace.event("render_begin", self.episode, s.steps)
         rgb, depth, _ = s.sensors()
+        self.trace.event("render_end", self.episode, s.steps)
+        self.publish_images(rgb, depth, self.episode, s.steps, self.get_clock().now().to_msg())
+
+    def camera_ready(self, wait=False):
+        try:
+            sample = self.camera.take(wait=wait)
+        except Exception as exc:
+            self.get_logger().error(f"RGB-D render failed: {exc}")
+            if not self.stop_reason:
+                self.stop("camera_error")
+            return
+        if sample is not None:
+            capture, rgb, depth = sample
+            if capture.episode == self.episode and not self.stop_reason:
+                self.publish_images(rgb, depth, capture.episode, capture.tick, capture.stamp, capture.monotonic_ns)
+
+    def publish_images(self, rgb, depth, episode, tick, stamp, captured_ns=None):
+        self.trace.event("image_copy_begin", episode, tick)
         height, width = IMAGE_SIZE
         focal = height / (2 * math.tan(math.radians(43) / 2))
-        header = Header(stamp=self.get_clock().now().to_msg(), frame_id=OPTICAL_FRAME)
+        header = Header(stamp=stamp, frame_id=OPTICAL_FRAME)
         rgb_msg = Image(header=header, height=height, width=width, encoding="rgb8", step=3*width,
                         data=rgb.tobytes())
         depth_msg = Image(header=header, height=height, width=width, encoding="32FC1", step=4*width,
@@ -219,16 +298,22 @@ class PandaBridge(Node):
                           d=[0.] * 5, k=[focal, 0., cx, 0., focal, cy, 0., 0., 1.],
                           r=[1., 0., 0., 0., 1., 0., 0., 0., 1.],
                           p=[focal, 0., cx, 0., 0., focal, cy, 0., 0., 0., 1., 0.])
+        self.trace.event("image_copy_end", episode, tick)
+        self.trace.event("frame_publish_begin", episode, tick, captured_ns or 0)
         self.rgb.publish(rgb_msg)
         self.depth.publish(depth_msg)
         self.info.publish(info)
-        self.frames.publish(Frame(header=header, monotonic_ns=monotonic_ns(), episode=self.episode, tick=s.steps, rgb=rgb_msg,
+        self.frames.publish(Frame(header=header, monotonic_ns=captured_ns or monotonic_ns(), episode=episode, tick=tick, rgb=rgb_msg,
                                   depth=depth_msg, camera=pose, focal_px=focal))
+        self.trace.event("frame_publish_end", episode, tick)
         self.last_frame = monotonic_ns()
 
     def destroy_node(self):
+        if self.camera is not None:
+            self.camera.close()
         for scene in self.scenes.values():
             scene.close()
+        self.trace.close()
         return super().destroy_node()
 
 

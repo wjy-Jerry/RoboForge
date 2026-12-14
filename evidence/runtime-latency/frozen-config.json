@@ -1,0 +1,16 @@
+{
+  "baseline_commit": "9dd134b672c426aaed663e67fe1e26fecf1c71d5",
+  "holdout_protocol": "evidence/vision/benchmark/protocol.json",
+  "holdout_protocol_sha256": "1adcab6d14614d680eb6bac0b0d37bb71043a7b717e773de6a795ad05edb1f86",
+  "onnx_sha256": "5998d1f376d620b4c8abaac2d895b7d6f352eb903990301207e5e34d20391161",
+  "control_period_ms": 24,
+  "camera_stride_ticks": 4,
+  "command_ttl_ms": 120,
+  "command_watchdog_ms": 250,
+  "sensor_watchdog_ms": 350,
+  "rmw": "rmw_fastrtps_cpp",
+  "mesa_threads": 2,
+  "recording": "rosbag2 MCAP with the original eight topics",
+  "camera_modes": {"baseline": "inline", "optimized": "worker"},
+  "selection": "Worker Fast DDS was selected on the four development cases. Both RMWs achieved 3/4 without watchdogs and Fast DDS retained the existing deployment default."
+}

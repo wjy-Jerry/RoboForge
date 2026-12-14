@@ -1,0 +1,8 @@
+{
+  "cases": [
+    {"profile": "validation", "seed": 48000, "task": 0, "fault": "none"},
+    {"profile": "validation", "seed": 48001, "task": 1, "fault": "none"},
+    {"profile": "train-random-rectangle", "seed": 48002, "task": 0, "fault": "none"},
+    {"profile": "train-random-cylinder", "seed": 48003, "task": 1, "fault": "none"}
+  ]
+}
